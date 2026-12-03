@@ -12,6 +12,7 @@ export const StudentsPage = () => {
   const [q, setQ] = useState(searchParams.get('q') || '');
   const [department, setDepartment] = useState('');
   const [skill, setSkill] = useState('');
+  const [intent, setIntent] = useState('All');
   const [students, setStudents] = useState([]);
   const [connections, setConnections] = useState([]);
   const [incoming, setIncoming] = useState([]);
@@ -20,15 +21,28 @@ export const StudentsPage = () => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  const loadData = async () => {
+  const QUICK_SKILLS = ['React', 'Python', 'Node.js', 'AI/ML', 'UI/UX', 'Java'];
+  const QUICK_DEPTS = ['CSE', 'ECE', 'IT', 'MECH'];
+  const INTENTS = [
+    { label: 'All', keywords: [] },
+    { label: 'Hackathon Team', keywords: ['hackathon', 'contest', 'sprint'] },
+    { label: 'Project Collaborator', keywords: ['project', 'build', 'collab', 'startup'] },
+    { label: 'Study Buddy', keywords: ['study', 'exam', 'dsa', 'prep'] },
+    { label: 'Mentorship', keywords: ['mentor', 'guidance', 'learn'] },
+  ];
+
+  const loadData = async (overrides = {}) => {
     setLoading(true);
+    const nextQ = overrides.q !== undefined ? overrides.q : q;
+    const nextDept = overrides.department !== undefined ? overrides.department : department;
+    const nextSkill = overrides.skill !== undefined ? overrides.skill : skill;
     try {
       const [usersRes, connRes, reqRes] = await Promise.all([
         userApi.list({
           limit: 30,
-          ...(q.trim() ? { q: q.trim() } : {}),
-          ...(department.trim() ? { department: department.trim() } : {}),
-          ...(skill.trim() ? { skill: skill.trim() } : {}),
+          ...(nextQ.trim() ? { q: nextQ.trim() } : {}),
+          ...(nextDept.trim() ? { department: nextDept.trim() } : {}),
+          ...(nextSkill.trim() ? { skill: nextSkill.trim() } : {}),
         }),
         connectionApi.list({ limit: 50 }),
         connectionApi.listRequests({ limit: 50 }),
@@ -130,49 +144,152 @@ export const StudentsPage = () => {
       )}
 
       {/* Search & Filters */}
-      <form
-        onSubmit={handleFilter}
-        className="bg-white border border-[#EADFD2] rounded-xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3"
-      >
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Search name..."
-          className="px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
-        />
-        <input
-          value={department}
-          onChange={(e) => setDepartment(e.target.value)}
-          placeholder="Department (e.g. CS)"
-          className="px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
-        />
-        <input
-          value={skill}
-          onChange={(e) => setSkill(e.target.value)}
-          placeholder="Skill (e.g. React)"
-          className="px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
-        />
-        <button
-          type="submit"
-          className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold hover:bg-[#B83235] flex items-center justify-center gap-1.5"
+      <div className="bg-white border border-[#EADFD2] rounded-xl p-4 space-y-3">
+        <form
+          onSubmit={handleFilter}
+          className="grid grid-cols-1 sm:grid-cols-4 gap-3"
         >
-          <Search className="w-3.5 h-3.5" /> Filter
-        </button>
-      </form>
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search name..."
+            className="px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+          />
+          <input
+            value={department}
+            onChange={(e) => setDepartment(e.target.value)}
+            placeholder="Department (e.g. CS)"
+            className="px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+          />
+          <input
+            value={skill}
+            onChange={(e) => setSkill(e.target.value)}
+            placeholder="Skill (e.g. React)"
+            className="px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+          />
+          <button
+            type="submit"
+            className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold hover:bg-[#B83235] flex items-center justify-center gap-1.5"
+          >
+            <Search className="w-3.5 h-3.5" /> Filter
+          </button>
+        </form>
+
+        {/* One-Click Skill & Department Chips */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-1">
+          <span className="text-[11px] font-semibold text-[#8C7B75] mr-1">Skills:</span>
+          {QUICK_SKILLS.map((s) => {
+            const active = skill.toLowerCase() === s.toLowerCase();
+            return (
+              <button
+                key={s}
+                type="button"
+                onClick={() => {
+                  const next = active ? '' : s;
+                  setSkill(next);
+                  loadData({ skill: next });
+                }}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${
+                  active
+                    ? 'bg-[#C9363E] text-white border-[#C9363E]'
+                    : 'bg-[#FFF8E7] text-[#574B46] border-[#EADFD2] hover:border-[#C9363E]'
+                }`}
+              >
+                {s}
+              </button>
+            );
+          })}
+          <span className="text-[11px] font-semibold text-[#8C7B75] ml-2 mr-1">Dept:</span>
+          {QUICK_DEPTS.map((d) => {
+            const active = department.toLowerCase() === d.toLowerCase();
+            return (
+              <button
+                key={d}
+                type="button"
+                onClick={() => {
+                  const next = active ? '' : d;
+                  setDepartment(next);
+                  loadData({ department: next });
+                }}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${
+                  active
+                    ? 'bg-[#0F766E] text-white border-[#0F766E]'
+                    : 'bg-[#FFF8E7] text-[#574B46] border-[#EADFD2] hover:border-[#0F766E]'
+                }`}
+              >
+                {d}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Collaboration Intent Filter */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#F3EAE0]">
+          <span className="text-[11px] font-semibold text-[#8C7B75] mr-1">Looking for:</span>
+          {INTENTS.map((item) => {
+            const active = intent === item.label;
+            return (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => setIntent(item.label)}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${
+                  active
+                    ? 'bg-[#211C1A] text-white border-[#211C1A]'
+                    : 'bg-white text-[#574B46] border-[#EADFD2] hover:border-[#211C1A]'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+          {(q || department || skill || intent !== 'All') && (
+            <button
+              type="button"
+              onClick={() => {
+                setQ('');
+                setDepartment('');
+                setSkill('');
+                setIntent('All');
+                loadData({ q: '', department: '', skill: '' });
+              }}
+              className="ml-auto text-[11px] font-semibold text-[#C9363E] hover:underline"
+            >
+              Clear all
+            </button>
+          )}
+        </div>
+      </div>
 
       {/* Students Grid */}
-      {loading ? (
-        <div className="flex justify-center py-10">
-          <Spinner size="lg" />
-        </div>
-      ) : students.length === 0 ? (
-        <EmptyState
-          title="No students found"
-          description="Try adjusting your search or filter criteria."
-        />
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {students.map((s) => {
+      {(() => {
+        const activeIntent = INTENTS.find((i) => i.label === intent);
+        const filteredStudents =
+          !activeIntent || activeIntent.keywords.length === 0
+            ? students
+            : students.filter((s) => {
+                const haystack = `${s.bio || ''} ${(s.interests || []).join(' ')} ${(s.skills || []).join(' ')}`.toLowerCase();
+                return activeIntent.keywords.some((kw) => haystack.includes(kw));
+              });
+
+        if (loading) {
+          return (
+            <div className="flex justify-center py-10">
+              <Spinner size="lg" />
+            </div>
+          );
+        }
+        if (filteredStudents.length === 0) {
+          return (
+            <EmptyState
+              title="No students found"
+              description="Try adjusting your search or filter criteria."
+            />
+          );
+        }
+        return (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {filteredStudents.map((s) => {
             const isConnected = connectedUserIds.has(s._id);
             const isSent = sentIds.has(s._id);
 
@@ -246,8 +363,9 @@ export const StudentsPage = () => {
               </div>
             );
           })}
-        </div>
-      )}
+          </div>
+        );
+      })()}
     </div>
   );
 };
