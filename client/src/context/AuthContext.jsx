@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { authApi } from '../api/services';
-import { setAccessToken, setOnUnauthorized } from '../api/axios';
+import { setAccessToken, getAccessToken, setOnUnauthorized } from '../api/axios';
 
 const AuthContext = createContext(null);
 
@@ -28,6 +28,18 @@ export const AuthProvider = ({ children }) => {
           setUser(fetchedUser);
         }
       } catch {
+        const existingToken = getAccessToken();
+        if (existingToken) {
+          try {
+            const meRes = await authApi.me();
+            if (mounted) {
+              setUser(meRes.data.data.user);
+              return;
+            }
+          } catch {
+            // fall through to clear session
+          }
+        }
         if (mounted) {
           setAccessToken(null);
           setUser(null);
