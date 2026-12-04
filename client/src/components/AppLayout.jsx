@@ -165,7 +165,7 @@ export const AppLayout = () => {
     <div className="min-h-screen bg-[#FFF8E7] text-[#211C1A]">
       {/* Top Navbar */}
       <header className="sticky top-0 z-30 bg-[#FFF8E7]/90 backdrop-blur-md border-b border-[#EADFD2]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -236,21 +236,21 @@ export const AppLayout = () => {
       )}
 
       {/* Main 3-Column Layout */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Floating Left Sidebar */}
-        <aside className="hidden lg:block lg:col-span-3">
+      <div className="w-full px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_300px] gap-6">
+        {/* Left Sidebar */}
+        <aside className="hidden lg:block">
           <div className="sticky top-20 bg-white/95 backdrop-blur-md border border-[#EADFD2] rounded-2xl p-3 shadow-md shadow-[#211C1A]/5">
             {renderNavLinks()}
           </div>
         </aside>
 
         {/* Main Content */}
-        <main className="lg:col-span-6 space-y-5 min-w-0">
+        <main className="space-y-5 min-w-0">
           <Outlet />
         </main>
 
         {/* Right Sidebar */}
-        <aside className="hidden lg:block lg:col-span-3 space-y-5">
+        <aside className="hidden lg:block space-y-5">
           <div className="sticky top-20 space-y-5">
             {/* Suggested Students */}
             <div className="bg-white/95 backdrop-blur-md border border-[#EADFD2] rounded-2xl p-4 shadow-sm shadow-[#211C1A]/5">
