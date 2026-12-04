@@ -19,7 +19,10 @@ export const ForgotPasswordPage = () => {
     setSuccess('');
     setSubmitting(true);
     try {
-      const payload = method === 'email' ? { email: email.trim() } : { mobile: mobile.trim() };
+      const payload =
+        method === 'email'
+          ? { email: email.trim() }
+          : { email: email.trim(), mobile: mobile.trim() };
       const res = await authApi.forgotPassword(payload);
       setSuccess(
         res.data?.message ||
