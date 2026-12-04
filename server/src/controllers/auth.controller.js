@@ -6,7 +6,7 @@ const REFRESH_COOKIE_NAME = 'refreshToken';
 
 const getRefreshCookieOptions = () => ({
   httpOnly: true,
-  sameSite: 'strict',
+  sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
   secure: env.nodeEnv === 'production',
   path: '/api/v1/auth',
   maxAge: 7 * 24 * 60 * 60 * 1000,
@@ -51,7 +51,7 @@ export const logout = async (req, res) => {
   await authService.logout(rawToken);
   res.clearCookie(REFRESH_COOKIE_NAME, {
     httpOnly: true,
-    sameSite: 'strict',
+    sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
     secure: env.nodeEnv === 'production',
     path: '/api/v1/auth',
   });
@@ -76,7 +76,7 @@ export const changePassword = async (req, res) => {
   await authService.changePassword(req.user.id, req.body);
   res.clearCookie(REFRESH_COOKIE_NAME, {
     httpOnly: true,
-    sameSite: 'strict',
+    sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
     secure: env.nodeEnv === 'production',
     path: '/api/v1/auth',
   });
