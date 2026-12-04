@@ -2,16 +2,19 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Search, Users } from 'lucide-react';
 import { projectApi } from '../api/services';
+import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../api/axios';
 import { Alert, EmptyState, Spinner } from '../components/UI';
 
 export const ProjectsPage = () => {
+  const { user } = useAuth();
   const [projects, setProjects] = useState([]);
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [form, setForm] = useState({
     title: '',
     description: '',
