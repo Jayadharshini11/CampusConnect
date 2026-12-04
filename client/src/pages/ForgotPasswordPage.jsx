@@ -6,7 +6,9 @@ import { getErrorMessage } from '../api/axios';
 import { Alert, Spinner } from '../components/UI';
 
 export const ForgotPasswordPage = () => {
+  const [method, setMethod] = useState('email');
   const [email, setEmail] = useState('');
+  const [mobile, setMobile] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -17,8 +19,14 @@ export const ForgotPasswordPage = () => {
     setSuccess('');
     setSubmitting(true);
     try {
-      const res = await authApi.forgotPassword({ email: email.trim() });
-      setSuccess(res.data.message);
+      const payload = method === 'email' ? { email: email.trim() } : { mobile: mobile.trim() };
+      const res = await authApi.forgotPassword(payload);
+      setSuccess(
+        res.data?.message ||
+          (method === 'email'
+            ? 'Password reset instructions sent to your email.'
+            : 'Verification code sent to your mobile number.')
+      );
     } catch (err) {
       setError(getErrorMessage(err, 'Failed to process request'));
     } finally {
@@ -37,12 +45,47 @@ export const ForgotPasswordPage = () => {
         </Link>
 
         <h1 className="text-2xl font-bold text-[#211C1A]">Forgot password</h1>
-        <p className="text-sm text-[#574B46] mt-1 mb-6">
-          Enter your email to receive password reset instructions.
+        <p className="text-sm text-[#574B46] mt-1 mb-4">
+          Verify your email or mobile number to reset your password.
         </p>
+
+        <div className="grid grid-cols-2 gap-2 mb-5 p-1 bg-[#FFF8E7] rounded-lg border border-[#EADFD2]">
+          <button
+            type="button"
+            onClick={() => setMethod('email')}
+            className={`py-1.5 text-xs font-semibold rounded-md transition ${
+              method === 'email' ? 'bg-[#C9363E] text-white' : 'text-[#574B46]'
+            }`}
+          >
+            Email
+          </button>
+          <button
+            type="button"
+            onClick={() => setMethod('mobile')}
+            className={`py-1.5 text-xs font-semibold rounded-md transition ${
+              method === 'mobile' ? 'bg-[#C9363E] text-white' : 'text-[#574B46]'
+            }`}
+          >
+            Mobile Number
+          </button>
+        </div>
 
         <Alert type="error" message={error} onClose={() => setError('')} />
         <Alert type="success" message={success} />
+
+        {method === 'mobile' && (
+          <div className="mb-3">
+            <label className="block text-xs font-medium text-[#211C1A] mb-1">Mobile Number</label>
+            <input
+              type="tel"
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
+              placeholder="+91 98765 43210"
+              className="w-full px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+              required
+            />
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div>
