@@ -2,11 +2,17 @@ import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
 
-let accessToken = null;
+const TOKEN_KEY = 'cc_access_token';
+let accessToken = sessionStorage.getItem(TOKEN_KEY) || null;
 let onUnauthorizedCallback = null;
 
 export const setAccessToken = (token) => {
   accessToken = token;
+  if (token) {
+    sessionStorage.setItem(TOKEN_KEY, token);
+  } else {
+    sessionStorage.removeItem(TOKEN_KEY);
+  }
 };
 
 export const getAccessToken = () => accessToken;
