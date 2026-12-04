@@ -58,7 +58,7 @@ export const FeedIntroAnimation = ({ onComplete }) => {
               className="relative z-10 flex flex-col items-center mr-12 sm:mr-16"
             >
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#B83235] to-[#E76F70] text-white text-base font-bold flex items-center justify-center shadow-md">
-                AR
+                You
               </div>
               <div className="mt-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-[#EADFD2] shadow-sm flex items-center gap-2">
                 <Laptop className="w-4 h-4 text-[#C9363E]" />
@@ -84,7 +84,7 @@ export const FeedIntroAnimation = ({ onComplete }) => {
               className="relative z-10 flex flex-col items-center ml-12 sm:ml-16"
             >
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#211C1A] to-[#574B46] text-white text-base font-bold flex items-center justify-center shadow-md">
-                PN
+                Peers
               </div>
               <div className="mt-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-[#EADFD2] shadow-sm flex items-center gap-2">
                 <Users className="w-4 h-4 text-[#B83235]" />
