@@ -21,6 +21,20 @@ export const ProjectsPage = () => {
     repoUrl: '',
   });
   const [creating, setCreating] = useState(false);
+  const [requestedIds, setRequestedIds] = useState(new Set());
+
+  const handleQuickJoin = async (e, projectId) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setError('');
+    try {
+      await projectApi.requestToJoin(projectId, 'Hi! I would love to join this project.');
+      setRequestedIds((prev) => new Set(prev).add(projectId));
+      setSuccess('Join request sent to the project owner!');
+    } catch (err) {
+      setError(getErrorMessage(err, 'Could not send join request'));
+    }
+  };
 
   const loadProjects = async () => {
     setLoading(true);
@@ -182,7 +196,14 @@ export const ProjectsPage = () => {
         />
       ) : (
         <div className="space-y-4">
-          {projects.map((p) => (
+          {projects.map((p) => {
+            const isOwner = p.ownerId?._id === user?._id;
+            const isTeammate = p.members?.some((m) => m.userId?._id === user?._id || m.userId === user?._id);
+            const memberCount = p.members?.length || 1;
+            const spotsLeft = Math.max(0, (p.maxMembers || 1) - memberCount);
+            const isRequested = requestedIds.has(p._id);
+
+            return (
             <Link
               key={p._id}
               to={`/projects/${p._id}`}
@@ -190,7 +211,19 @@ export const ProjectsPage = () => {
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-base font-semibold text-[#211C1A]">{p.title}</h2>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="text-base font-semibold text-[#211C1A]">{p.title}</h2>
+                    {isOwner && (
+                      <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-[#C9363E]/10 text-[#C9363E]">
+                        Owner
+                      </span>
+                    )}
+                    {!isOwner && isTeammate && (
+                      <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-[#0F766E]/10 text-[#0F766E]">
+                        Teammate
+                      </span>
+                    )}
+                  </div>
                   <p className="text-xs text-[#574B46] mt-0.5">
                     By {p.ownerId?.name || 'Student'}
                   </p>
@@ -211,13 +244,35 @@ export const ProjectsPage = () => {
                     </span>
                   ))}
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs text-[#574B46]">
-                  <Users className="w-3.5 h-3.5" />
-                  {p.members?.length || 1}/{p.maxMembers} members
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex items-center gap-1 text-xs text-[#574B46]">
+                    <Users className="w-3.5 h-3.5" />
+                    {memberCount}/{p.maxMembers} members
+                    {spotsLeft > 0 ? (
+                      <span className="text-[#0F766E] font-medium">({spotsLeft} spots left)</span>
+                    ) : (
+                      <span className="text-[#8C7B75]">(Full)</span>
+                    )}
+                  </span>
+                  {!isOwner && !isTeammate && spotsLeft > 0 && (
+                    <button
+                      type="button"
+                      disabled={isRequested}
+                      onClick={(e) => handleQuickJoin(e, p._id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                        isRequested
+                          ? 'bg-[#EADFD2] text-[#574B46] cursor-default'
+                          : 'bg-[#C9363E] text-white hover:bg-[#B83235]'
+                      }`}
+                    >
+                      {isRequested ? 'Request Sent' : 'Request to Join'}
+                    </button>
+                  )}
+                </div>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
