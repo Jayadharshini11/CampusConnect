@@ -31,6 +31,11 @@ const TAMIL_NADU_COLLEGES = [
   // Vellore & Tiruvannamalai
   { name: 'Vellore Institute of Technology (VIT), Vellore', code: 'VITV' },
   { name: 'Christian Medical College (CMC), Vellore', code: 'CMCV' },
+  { name: 'Madras Medical College (MMC), Chennai', code: 'MMC' },
+  { name: 'Stanley Medical College (SMC), Chennai', code: 'SMC' },
+  { name: 'Kilpauk Medical College (KMC), Chennai', code: 'KMC' },
+  { name: 'Madurai Medical College, Madurai', code: 'MDMC' },
+  { name: 'Coimbatore Medical College, Coimbatore', code: 'CBMC' },
   // Coimbatore & Pollachi
   { name: 'PSG College of Technology, Coimbatore', code: 'PSGTECH' },
   { name: 'Coimbatore Institute of Technology (CIT), Coimbatore', code: 'CITC' },
@@ -118,11 +123,15 @@ export const RegisterPage = () => {
 
     setSubmitting(true);
     try {
+      const matchedCollege = TAMIL_NADU_COLLEGES.find(
+        (c) => c.code === form.collegeCode.trim().toUpperCase()
+      );
       await register({
         name: form.name.trim(),
         email: form.email.trim(),
         password: form.password,
         collegeCode: form.collegeCode.trim().toUpperCase(),
+        ...(matchedCollege ? { collegeName: matchedCollege.name } : {}),
         department: form.department.trim() || undefined,
         graduationYear: form.graduationYear ? Number(form.graduationYear) : undefined,
       });

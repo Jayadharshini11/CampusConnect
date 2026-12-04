@@ -57,7 +57,15 @@ export const register = async (payload) => {
     ? { _id: payload.collegeId, isActive: true }
     : { code: payload.collegeCode.toUpperCase(), isActive: true };
 
-  const college = await College.findOne(collegeQuery);
+  let college = await College.findOne(collegeQuery);
+  if (!college && payload.collegeCode) {
+    const normalizedCode = payload.collegeCode.trim().toUpperCase();
+    college = await College.create({
+      name: payload.collegeName?.trim() || normalizedCode,
+      code: normalizedCode,
+      isActive: true,
+    });
+  }
   if (!college) {
     throw new AppError(404, 'College not found or inactive');
   }

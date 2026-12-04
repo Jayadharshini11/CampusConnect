@@ -10,6 +10,7 @@ export const registerSchema = z.object({
       password: z.string().min(8).max(128),
       collegeId: z.string().regex(objectIdRegex, 'Invalid collegeId').optional(),
       collegeCode: z.string().trim().min(2).max(20).optional(),
+      collegeName: z.string().trim().min(2).max(150).optional(),
       department: z.string().trim().max(100).optional(),
       graduationYear: z.coerce.number().int().min(2000).max(2100).optional(),
     })
