@@ -156,12 +156,18 @@ export const RegisterPage = () => {
       const matchedCollege = TAMIL_NADU_COLLEGES.find(
         (c) => c.code === form.collegeCode.trim().toUpperCase()
       );
+      const customCollegeName =
+        !matchedCollege && collegeSearch.trim().length >= 2 ? collegeSearch.trim() : undefined;
       await register({
         name: form.name.trim(),
         email: form.email.trim(),
         password: form.password,
         collegeCode: form.collegeCode.trim().toUpperCase(),
-        ...(matchedCollege ? { collegeName: matchedCollege.name } : {}),
+        ...(matchedCollege
+          ? { collegeName: matchedCollege.name }
+          : customCollegeName
+            ? { collegeName: customCollegeName }
+            : {}),
         department: form.department.trim() || undefined,
         graduationYear: form.graduationYear ? Number(form.graduationYear) : undefined,
       });
@@ -247,9 +253,36 @@ export const RegisterPage = () => {
             {dropdownOpen && (
               <div className="absolute z-20 mt-1 w-full max-h-52 overflow-y-auto bg-white border border-[#EADFD2] rounded-xl shadow-lg">
                 {filteredColleges.length === 0 ? (
-                  <p className="px-3.5 py-2.5 text-xs text-[#756761]">
-                    No matching Chennai college found. You can still enter your college code above.
-                  </p>
+                  <div className="p-3 space-y-2">
+                    <p className="text-xs text-[#756761]">
+                      College not in list? Click below to use and save it:
+                    </p>
+                    {collegeSearch.trim().length >= 2 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const name = collegeSearch.trim();
+                          const generatedCode =
+                            name
+                              .replace(/[^a-zA-Z0-9\s]/g, '')
+                              .split(/\s+/)
+                              .filter(Boolean)
+                              .map((w) => w[0])
+                              .join('')
+                              .toUpperCase()
+                              .slice(0, 8) || 'TNCOL';
+                          setForm((prev) => ({
+                            ...prev,
+                            collegeCode: prev.collegeCode.trim() || generatedCode,
+                          }));
+                          setDropdownOpen(false);
+                        }}
+                        className="w-full text-left px-3 py-2 text-xs font-semibold rounded-lg bg-[#FFF8E7] border border-[#C9363E]/40 text-[#C9363E] hover:bg-[#FCE8E4] transition"
+                      >
+                        + Use &amp; Save &ldquo;{collegeSearch.trim()}&rdquo;
+                      </button>
+                    )}
+                  </div>
                 ) : (
                   filteredColleges.map((college) => (
                     <button
