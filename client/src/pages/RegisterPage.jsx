@@ -198,7 +198,7 @@ export const RegisterPage = () => {
                 name="name"
                 value={form.name}
                 onChange={handleChange}
-                placeholder="Alice Student"
+                placeholder="Enter your full name"
                 className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
                 required
               />
@@ -209,7 +209,7 @@ export const RegisterPage = () => {
                 name="collegeCode"
                 value={form.collegeCode}
                 onChange={handleChange}
-                placeholder="e.g. ANNAU"
+                placeholder="Enter college code"
                 className="w-full px-3.5 py-2.5 text-sm uppercase border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
                 required
               />
@@ -231,7 +231,7 @@ export const RegisterPage = () => {
                   setCollegeSearch(e.target.value);
                   setDropdownOpen(true);
                 }}
-                placeholder="Search by college, city, or code (e.g. PSG, NITT, TCE, VIT...)"
+                placeholder="Search by college, city, or code"
                 className="w-full pl-9 pr-9 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
               />
               <button
@@ -276,7 +276,7 @@ export const RegisterPage = () => {
               name="email"
               value={form.email}
               onChange={handleChange}
-              placeholder="you@college.edu"
+              placeholder="Enter your email address"
               className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
               required
             />
