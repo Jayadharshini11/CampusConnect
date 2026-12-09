@@ -12,6 +12,9 @@ export const registerSchema = z.object({
       collegeCode: z.string().trim().min(2).max(20).optional(),
       collegeName: z.string().trim().min(2).max(150).optional(),
       department: z.string().trim().max(100).optional(),
+      degree: z.string().trim().max(50).optional(),
+      registerNumber: z.string().trim().max(50).optional(),
+      phone: z.string().trim().max(20).optional(),
       graduationYear: z.coerce.number().int().min(2000).max(2100).optional(),
     })
     .refine((data) => data.collegeId || data.collegeCode, {

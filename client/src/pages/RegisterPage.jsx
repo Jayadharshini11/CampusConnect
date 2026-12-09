@@ -103,11 +103,15 @@ export const RegisterPage = () => {
   const { register } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    name: '',
+    firstName: '',
+    lastName: '',
     email: '',
+    phone: '',
     password: '',
     confirmPassword: '',
     collegeCode: '',
+    registerNumber: '',
+    degree: '',
     department: '',
     graduationYear: '2027',
   });
@@ -146,8 +150,8 @@ export const RegisterPage = () => {
       setError('❌ Passwords do not match.');
       return;
     }
-    if (!form.collegeCode.trim()) {
-      setError('❌ Please select a Tamil Nadu college or enter a college code.');
+    if (!form.collegeCode.trim() && !collegeSearch.trim()) {
+      setError('❌ Please select or enter your college name.');
       return;
     }
 
@@ -158,16 +162,33 @@ export const RegisterPage = () => {
       );
       const customCollegeName =
         !matchedCollege && collegeSearch.trim().length >= 2 ? collegeSearch.trim() : undefined;
+      const derivedCode =
+        form.collegeCode.trim().toUpperCase() ||
+        collegeSearch
+          .trim()
+          .replace(/[^a-zA-Z0-9\s]/g, '')
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((w) => w[0])
+          .join('')
+          .toUpperCase()
+          .slice(0, 8) ||
+        'TNCOL';
+      const fullName = `${form.firstName.trim()} ${form.lastName.trim()}`.trim();
+
       await register({
-        name: form.name.trim(),
+        name: fullName,
         email: form.email.trim(),
+        phone: form.phone.trim() || undefined,
         password: form.password,
-        collegeCode: form.collegeCode.trim().toUpperCase(),
+        collegeCode: derivedCode,
         ...(matchedCollege
           ? { collegeName: matchedCollege.name }
           : customCollegeName
             ? { collegeName: customCollegeName }
             : {}),
+        registerNumber: form.registerNumber.trim() || undefined,
+        degree: form.degree || undefined,
         department: form.department.trim() || undefined,
         graduationYear: form.graduationYear ? Number(form.graduationYear) : undefined,
       });
@@ -199,33 +220,33 @@ export const RegisterPage = () => {
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">Full Name</label>
+              <label className="block text-sm font-medium text-[#211C1A] mb-1">First Name</label>
               <input
-                name="name"
-                value={form.name}
+                name="firstName"
+                value={form.firstName}
                 onChange={handleChange}
-                placeholder="Enter your full name"
+                placeholder="Enter first name"
                 className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">College Code</label>
+              <label className="block text-sm font-medium text-[#211C1A] mb-1">Last Name</label>
               <input
-                name="collegeCode"
-                value={form.collegeCode}
+                name="lastName"
+                value={form.lastName}
                 onChange={handleChange}
-                placeholder="Enter college code"
-                className="w-full px-3.5 py-2.5 text-sm uppercase border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                placeholder="Enter last name"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
                 required
               />
             </div>
           </div>
 
-          {/* Searchable Tamil Nadu College Selector */}
+          {/* Searchable Tamil Nadu College Name Selector */}
           <div className="relative">
             <label className="block text-sm font-medium text-[#211C1A] mb-1">
-              Search Tamil Nadu College
+              College Name
             </label>
             <div className="relative">
               <Search className="w-4 h-4 text-[#756761] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -302,29 +323,71 @@ export const RegisterPage = () => {
             )}
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-[#211C1A] mb-1">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="Enter your email address"
-              className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
-              required
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-[#211C1A] mb-1">
+                College Register Number
+              </label>
+              <input
+                name="registerNumber"
+                value={form.registerNumber}
+                onChange={handleChange}
+                placeholder="Enter register number"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-[#211C1A] mb-1">
+                Graduation Year
+              </label>
+              <input
+                type="number"
+                name="graduationYear"
+                value={form.graduationYear}
+                onChange={handleChange}
+                min={2000}
+                max={2100}
+                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">Department</label>
+              <label className="block text-sm font-medium text-[#211C1A] mb-1">Degree</label>
+              <select
+                name="degree"
+                value={form.degree}
+                onChange={handleChange}
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                required
+              >
+                <option value="">Select Degree</option>
+                <option value="B.E.">B.E.</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="B.Sc">B.Sc</option>
+                <option value="B.A">B.A</option>
+                <option value="B.Com">B.Com</option>
+                <option value="M.E.">M.E.</option>
+                <option value="M.Tech">M.Tech</option>
+                <option value="M.Sc">M.Sc</option>
+                <option value="MBA">MBA</option>
+                <option value="MCA">MCA</option>
+                <option value="MBBS">MBBS</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-[#211C1A] mb-1">Branch</label>
               <select
                 name="department"
                 value={form.department}
                 onChange={handleChange}
                 className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                required
               >
-                <option value="">Select Engineering Department</option>
+                <option value="">Select Branch</option>
                 <option value="Computer Science & Engineering">Computer Science &amp; Engineering (CSE)</option>
                 <option value="Information Technology">Information Technology (IT)</option>
                 <option value="Artificial Intelligence & Data Science">Artificial Intelligence &amp; Data Science (AI&amp;DS)</option>
@@ -340,19 +403,39 @@ export const RegisterPage = () => {
                 <option value="Biotechnology">Biotechnology</option>
                 <option value="Automobile Engineering">Automobile Engineering</option>
                 <option value="Mechatronics Engineering">Mechatronics Engineering</option>
+                <option value="Arts & Science">Arts &amp; Science</option>
+                <option value="Medical / MBBS">Medical / MBBS</option>
+                <option value="Other">Other</option>
               </select>
             </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">
-                Graduation Year
-              </label>
+              <label className="block text-sm font-medium text-[#211C1A] mb-1">Phone Number</label>
               <input
-                type="number"
-                name="graduationYear"
-                value={form.graduationYear}
+                type="tel"
+                name="phone"
+                value={form.phone}
                 onChange={handleChange}
-                min={2000}
-                max={2100}
+                placeholder="Enter phone number"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-[#211C1A] mb-1">Email ID</label>
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="Enter your email address"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                required
+              />
+            </div>
+          </div>
                 className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
               />
             </div>
