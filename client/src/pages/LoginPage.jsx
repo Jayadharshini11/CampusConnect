@@ -20,7 +20,7 @@ export const LoginPage = () => {
 
   useEffect(() => {
     if (user) {
-      navigate('/feed', { replace: true });
+      navigate('/', { replace: true });
       return;
     }
     const oauthError = searchParams.get('error');
@@ -42,7 +42,7 @@ export const LoginPage = () => {
     try {
       await login({ email: email.trim(), password });
       setSuccess('🎉 Login successful! Redirecting...');
-      setTimeout(() => navigate('/feed'), 700);
+      setTimeout(() => navigate('/'), 700);
     } catch (err) {
       const msg = getErrorMessage(err, 'Invalid email or password');
       setError(`❌ ${msg}`);

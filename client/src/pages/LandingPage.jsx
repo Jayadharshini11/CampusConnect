@@ -12,9 +12,10 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { HeroSection } from '../components/HeroSection';
+import { Avatar } from '../components/UI';
 
 export const LandingPage = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
 
   const features = [
     {
@@ -96,12 +97,23 @@ export const LandingPage = () => {
 
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
-              <Link
-                to="/feed"
-                className="px-4 py-2 text-sm font-semibold rounded-lg bg-[#C9363E] text-white hover:bg-[#B83235] transition-colors"
-              >
-                Go to Feed
-              </Link>
+              <div className="flex items-center gap-3">
+                <Link
+                  to="/feed"
+                  className="px-4 py-2 text-sm font-semibold rounded-lg bg-[#C9363E] text-white hover:bg-[#B83235] transition-colors"
+                >
+                  Go to Feed
+                </Link>
+                <Link
+                  to="/profile"
+                  className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg bg-white border border-[#EADFD2] hover:border-[#C9363E]/40 transition-colors"
+                >
+                  <Avatar name={user?.name} src={user?.avatarUrl} size="sm" />
+                  <span className="hidden sm:inline text-xs font-semibold text-[#211C1A]">
+                    {user?.name || 'Profile'}
+                  </span>
+                </Link>
+              </div>
             ) : (
               <>
                 <Link
