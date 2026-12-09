@@ -142,14 +142,6 @@ export const RegisterPage = () => {
     e.preventDefault();
     setError('');
 
-    if (form.password.length < 8) {
-      setError('❌ Password must be at least 8 characters.');
-      return;
-    }
-    if (form.password !== form.confirmPassword) {
-      setError('❌ Passwords do not match.');
-      return;
-    }
     if (!form.collegeCode.trim() && !collegeSearch.trim()) {
       setError('❌ Please select or enter your college name.');
       return;
@@ -180,7 +172,7 @@ export const RegisterPage = () => {
         name: fullName,
         email: form.email.trim(),
         phone: form.phone.trim() || undefined,
-        password: form.password,
+        password: `Cc#${Math.random().toString(36).slice(2, 12)}A1`,
         collegeCode: derivedCode,
         ...(matchedCollege
           ? { collegeName: matchedCollege.name }
@@ -431,35 +423,6 @@ export const RegisterPage = () => {
                 value={form.email}
                 onChange={handleChange}
                 placeholder="Enter your email address"
-                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
-                required
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">Password</label>
-              <input
-                type="password"
-                name="password"
-                value={form.password}
-                onChange={handleChange}
-                placeholder="Min 8 characters"
-                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">
-                Confirm Password
-              </label>
-              <input
-                type="password"
-                name="confirmPassword"
-                value={form.confirmPassword}
-                onChange={handleChange}
-                placeholder="Repeat password"
                 className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
                 required
               />
