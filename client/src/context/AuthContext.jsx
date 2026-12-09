@@ -23,7 +23,7 @@ export const AuthProvider = ({ children }) => {
       const existingToken = getAccessToken();
       if (existingToken) {
         try {
-          const meRes = await authApi.me();
+          const meRes = await authApi.getMe();
           if (mounted) {
             setUser(meRes.data.data.user);
             setLoading(false);
