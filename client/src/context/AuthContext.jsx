@@ -20,6 +20,25 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     let mounted = true;
     const restoreSession = async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlToken = urlParams.get('token');
+      if (urlToken) {
+        setAccessToken(urlToken);
+        try {
+          const meRes = await authApi.me();
+          if (mounted) {
+            setUser(meRes.data.data.user);
+            window.history.replaceState({}, '', window.location.pathname);
+            return;
+          }
+        } catch {
+          setAccessToken(null);
+        } finally {
+          if (mounted) setLoading(false);
+        }
+        return;
+      }
+
       try {
         const res = await authApi.refresh();
         const { user: fetchedUser, accessToken } = res.data.data;

@@ -2,14 +2,13 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, GraduationCap } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { getErrorMessage, setAccessToken } from '../api/axios';
-import { authApi } from '../api/services';
+import { getErrorMessage } from '../api/axios';
 import { Alert, Spinner } from '../components/UI';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
 
 export const LoginPage = () => {
-  const { login } = useAuth();
+  const { login, user } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [email, setEmail] = useState('');
@@ -20,26 +19,15 @@ export const LoginPage = () => {
   const [success, setSuccess] = useState('');
 
   useEffect(() => {
-    const token = searchParams.get('token');
+    if (user) {
+      navigate('/feed', { replace: true });
+      return;
+    }
     const oauthError = searchParams.get('error');
     if (oauthError) {
       setError('❌ Google sign-in failed. Please try again.');
-      return;
     }
-    if (token) {
-      setAccessToken(token);
-      setSubmitting(true);
-      authApi
-        .me()
-        .then(() => {
-          window.location.replace('/feed');
-        })
-        .catch(() => {
-          setSubmitting(false);
-          setError('❌ Google sign-in failed. Please try again.');
-        });
-    }
-  }, [searchParams]);
+  }, [user, navigate, searchParams]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
