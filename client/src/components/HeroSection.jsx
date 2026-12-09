@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'motion/react';
 import { ArrowRight, FolderGit2, Sparkles, Users } from 'lucide-react';
-import studentsCollabImg from '../assets/students-collaborating.jpg';
+import studentsCollabImg from '../assets/campusconnect-hero.jpg';
 
 const LINE_1_WORDS = ['Your', 'Campus.'];
 const LINE_2_WORDS = ['Your', 'Network.'];
@@ -132,7 +132,7 @@ export const HeroSection = () => {
                 <img
                   src={studentsCollabImg}
                   alt="College students collaborating around a laptop"
-                  className="w-full h-full object-cover scale-[1.19]"
+                  className="w-full h-full object-cover"
                 />
               </motion.div>
             </div>
