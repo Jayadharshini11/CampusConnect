@@ -5,11 +5,9 @@ import { useAuth } from '../context/AuthContext';
 import { postApi } from '../api/services';
 import { getErrorMessage } from '../api/axios';
 import { Alert, Avatar, EmptyState, Spinner } from '../components/UI';
-import { FeedIntroAnimation } from '../components/FeedIntroAnimation';
 
 export const FeedPage = () => {
   const { user } = useAuth();
-  const [showIntro, setShowIntro] = useState(true);
   const [posts, setPosts] = useState([]);
   const [pagination, setPagination] = useState(null);
   const [category, setCategory] = useState('');
@@ -142,10 +140,6 @@ export const FeedPage = () => {
     }
   };
 
-  if (showIntro) {
-    return <FeedIntroAnimation onComplete={() => setShowIntro(false)} />;
-  }
-
   return (
     <div className="space-y-5">
       <Alert type="error" message={error} onClose={() => setError('')} />
@@ -245,11 +239,7 @@ export const FeedPage = () => {
             const isAdmin = user?.role === 'college_admin' || user?.role === 'super_admin';
             const isLiked = (post.likes || []).includes(user?._id);
 
-            if (showIntro) {
-    return <FeedIntroAnimation onComplete={() => setShowIntro(false)} />;
-  }
-
-  return (
+            return (
               <article
                 key={post._id}
                 className="bg-white border border-[#EADFD2] rounded-xl p-5 space-y-3"
