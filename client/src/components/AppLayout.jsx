@@ -17,6 +17,9 @@ import {
   Menu,
   X,
   GraduationCap,
+  PanelLeftClose,
+  PanelLeftOpen,
+  MoreHorizontal,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { notificationApi, userApi, eventApi } from '../api/services';
@@ -26,6 +29,7 @@ export const AppLayout = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [unreadCount, setUnreadCount] = useState(0);
   const [suggestedStudents, setSuggestedStudents] = useState([]);
@@ -71,15 +75,33 @@ export const AppLayout = () => {
     navigate('/login');
   };
 
-  const navItems = [
-    { to: '/feed', label: 'Home', icon: Home },
-    { to: '/students', label: 'Explore Students', icon: Users },
-    { to: '/projects', label: 'Projects', icon: FolderGit2 },
-    { to: '/teams', label: 'Teams', icon: UsersRound },
-    { to: '/events', label: 'Events', icon: Calendar },
-    { to: '/chat', label: 'Messages', icon: MessageSquare },
-    { to: '/notifications', label: 'Notifications', icon: Bell, badge: unreadCount },
-    { to: '/profile', label: 'My Profile', icon: User },
+  const navGroups = [
+    {
+      title: 'CAMPUS',
+      items: [
+        { to: '/feed', label: 'Home', icon: Home },
+        { to: '/students', label: 'Explore Students', icon: Users },
+      ],
+    },
+    {
+      title: 'COLLABORATE',
+      items: [
+        { to: '/projects', label: 'Projects', icon: FolderGit2 },
+        { to: '/teams', label: 'Teams', icon: UsersRound },
+        { to: '/events', label: 'Events', icon: Calendar },
+      ],
+    },
+    {
+      title: 'COMMUNICATION',
+      items: [
+        { to: '/chat', label: 'Messages', icon: MessageSquare },
+        { to: '/notifications', label: 'Notifications', icon: Bell, badge: unreadCount },
+      ],
+    },
+  ];
+
+  const accountItems = [
+    { to: '/profile', label: 'Profile', icon: User },
     { to: '/settings', label: 'Settings', icon: Settings },
   ];
 
@@ -90,75 +112,150 @@ export const AppLayout = () => {
       ]
     : [];
 
-  const renderNavLinks = (onClick) => (
-    <nav className="space-y-1">
-      {navItems.map((item) => {
-        const Icon = item.icon;
-        return (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            onClick={onClick}
-              className={({ isActive }) =>
-                `flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-[#FCE8E4] text-[#B83235] font-semibold'
-                    : 'text-[#574B46] hover:bg-[#FFF8E7] hover:text-[#211C1A]'
-                }`
-              }
-          >
-            <span className="flex items-center gap-3">
-              <Icon className="w-4 h-4" />
-              {item.label}
+  const renderNavLink = (item, isCollapsed, onClick) => {
+    const Icon = item.icon;
+    return (
+      <NavLink
+        key={item.to}
+        to={item.to}
+        onClick={onClick}
+        title={isCollapsed ? item.label : undefined}
+        aria-label={item.label}
+        className={({ isActive }) =>
+          `group relative flex items-center ${
+            isCollapsed ? 'justify-center px-2' : 'justify-between px-3'
+          } py-2 rounded-lg text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9363E] ${
+            isActive
+              ? 'bg-[#FCE8E4] text-[#B83235] font-semibold'
+              : 'text-[#574B46] hover:bg-[#FFF8E7] hover:text-[#211C1A]'
+          }`
+        }
+      >
+        {({ isActive }) => (
+          <>
+            <span className="flex items-center gap-2.5 min-w-0">
+              <Icon
+                className={`w-4 h-4 shrink-0 ${
+                  isActive ? 'text-[#C9363E]' : 'text-[#574B46] group-hover:text-[#211C1A]'
+                }`}
+              />
+              {!isCollapsed && <span className="truncate">{item.label}</span>}
             </span>
-            {item.badge > 0 && (
-              <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-[#C9363E] text-white">
-                {item.badge}
+            {item.badge > 0 &&
+              (isCollapsed ? (
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#C9363E]" />
+              ) : (
+                <span className="px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-[#C9363E] text-white leading-none">
+                  {item.badge}
+                </span>
+              ))}
+            {isCollapsed && (
+              <span className="pointer-events-none hidden lg:group-hover:block absolute left-full ml-2.5 px-2.5 py-1 rounded-md bg-[#211C1A] text-white text-xs font-medium whitespace-nowrap shadow-md z-50">
+                {item.label}
               </span>
             )}
-          </NavLink>
-        );
-      })}
+          </>
+        )}
+      </NavLink>
+    );
+  };
 
-      {adminItems.length > 0 && (
-        <div className="pt-3 mt-3 border-t border-[#EADFD2]">
-          <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#756761]">
-            Administration
-          </p>
-          {adminItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={onClick}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-[#FCE8E4] text-[#B83235] font-semibold'
-                      : 'text-[#574B46] hover:bg-[#FFF8E7] hover:text-[#211C1A]'
-                  }`
-                }
-              >
-                <Icon className="w-4 h-4" />
-                {item.label}
-              </NavLink>
-            );
-          })}
-        </div>
-      )}
+  const renderSidebarContent = (isCollapsed = false, onClick) => (
+    <div className="flex flex-col justify-between h-full gap-4">
+      <div className="space-y-4 overflow-y-auto pr-0.5">
+        {/* Collapse Toggle (Desktop / Tablet) */}
+        {!onClick && (
+          <div
+            className={`flex items-center ${
+              isCollapsed ? 'justify-center' : 'justify-between px-1'
+            }`}
+          >
+            {!isCollapsed && (
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8C7B75]">
+                Navigation
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setCollapsed((prev) => !prev)}
+              aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              className="p-1.5 rounded-lg text-[#574B46] hover:bg-[#FFF8E7] hover:text-[#211C1A] transition-colors focus-visible:outline-2 focus-visible:outline-[#C9363E]"
+            >
+              {isCollapsed ? (
+                <PanelLeftOpen className="w-4 h-4" />
+              ) : (
+                <PanelLeftClose className="w-4 h-4" />
+              )}
+            </button>
+          </div>
+        )}
 
-      <div className="pt-3 mt-3 border-t border-[#EADFD2]">
+        {/* Grouped Navigation */}
+        <nav aria-label="Primary navigation" className="space-y-4">
+          {navGroups.map((group) => (
+            <div key={group.title} className="space-y-1">
+              {!isCollapsed ? (
+                <p className="px-3 text-[10px] font-semibold uppercase tracking-wider text-[#8C7B75]">
+                  {group.title}
+                </p>
+              ) : (
+                <div className="mx-2 border-t border-[#EADFD2]/70" />
+              )}
+              <div className="space-y-0.5">
+                {group.items.map((item) => renderNavLink(item, isCollapsed, onClick))}
+              </div>
+            </div>
+          ))}
+
+          {adminItems.length > 0 && (
+            <div className="space-y-1 pt-2 border-t border-[#EADFD2]">
+              {!isCollapsed && (
+                <p className="px-3 text-[10px] font-semibold uppercase tracking-wider text-[#8C7B75]">
+                  ADMINISTRATION
+                </p>
+              )}
+              <div className="space-y-0.5">
+                {adminItems.map((item) => renderNavLink(item, isCollapsed, onClick))}
+              </div>
+            </div>
+          )}
+        </nav>
+      </div>
+
+      {/* Bottom Account Section */}
+      <div className="pt-3 border-t border-[#EADFD2] space-y-1">
+        {!isCollapsed && (
+          <div className="flex items-center gap-2.5 px-2.5 py-2 mb-1 rounded-lg bg-[#FFF8E7]/70 border border-[#EADFD2]/70">
+            <Avatar name={user?.name} src={user?.avatarUrl} size="sm" />
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#211C1A] truncate">{user?.name}</p>
+              <p className="text-[11px] text-[#756761] truncate">
+                {user?.department || user?.role?.replace('_', ' ')}
+              </p>
+            </div>
+          </div>
+        )}
+        {accountItems.map((item) => renderNavLink(item, isCollapsed, onClick))}
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#B83235] hover:bg-[#FCE8E4]/70 transition-colors"
+          title={isCollapsed ? 'Logout' : undefined}
+          aria-label="Logout"
+          className={`group relative w-full flex items-center ${
+            isCollapsed ? 'justify-center px-2' : 'gap-2.5 px-3'
+          } py-2 rounded-lg text-[13px] font-medium text-[#B83235] hover:bg-[#FCE8E4]/70 transition-colors focus-visible:outline-2 focus-visible:outline-[#C9363E]`}
         >
-          <LogOut className="w-4 h-4" />
-          Logout
+          <LogOut className="w-4 h-4 shrink-0" />
+          {!isCollapsed && <span>Logout</span>}
+          {isCollapsed && (
+            <span className="pointer-events-none hidden lg:group-hover:block absolute left-full ml-2.5 px-2.5 py-1 rounded-md bg-[#211C1A] text-white text-xs font-medium whitespace-nowrap shadow-md z-50">
+              Logout
+            </span>
+          )}
         </button>
       </div>
-    </nav>
+    </div>
   );
 
   return (
@@ -223,24 +320,30 @@ export const AppLayout = () => {
         </div>
       </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (More Menu) */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 bg-black/30" onClick={() => setMobileOpen(false)}>
+        <div className="md:hidden fixed inset-0 z-40 bg-black/30" onClick={() => setMobileOpen(false)}>
           <aside
-            className="w-72 h-full bg-white border-r border-[#EADFD2] p-4 overflow-y-auto"
+            className="w-72 h-full bg-white border-r border-[#EADFD2] p-4 overflow-y-auto pb-20"
             onClick={(e) => e.stopPropagation()}
           >
-            {renderNavLinks(() => setMobileOpen(false))}
+            {renderSidebarContent(false, () => setMobileOpen(false))}
           </aside>
         </div>
       )}
 
       {/* Main 3-Column Layout */}
-      <div className="w-full px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_300px] gap-6">
-        {/* Left Sidebar */}
-        <aside className="hidden lg:block">
-          <div className="sticky top-20 bg-white/95 backdrop-blur-md border border-[#EADFD2] rounded-2xl p-3 shadow-md shadow-[#211C1A]/5">
-            {renderNavLinks()}
+      <div
+        className={`w-full px-4 sm:px-6 pt-5 pb-20 md:pb-6 grid grid-cols-1 gap-6 ${
+          collapsed
+            ? 'md:grid-cols-[72px_minmax(0,1fr)] lg:grid-cols-[72px_minmax(0,1fr)_300px]'
+            : 'md:grid-cols-[224px_minmax(0,1fr)] lg:grid-cols-[236px_minmax(0,1fr)_300px]'
+        }`}
+      >
+        {/* Tablet & Desktop Collapsible Floating Sidebar */}
+        <aside className="hidden md:block">
+          <div className="sticky top-20 h-[calc(100vh-6rem)] bg-white border border-[#EADFD2] rounded-xl p-2.5 shadow-sm shadow-[#211C1A]/5 transition-all">
+            {renderSidebarContent(collapsed)}
           </div>
         </aside>
 
@@ -315,6 +418,47 @@ export const AppLayout = () => {
           </div>
         </aside>
       </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile navigation"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#EADFD2] px-2 py-1.5 flex items-center justify-around"
+      >
+        {[
+          { to: '/feed', label: 'Home', icon: Home },
+          { to: '/students', label: 'Students', icon: Users },
+          { to: '/projects', label: 'Projects', icon: FolderGit2 },
+          { to: '/chat', label: 'Messages', icon: MessageSquare },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors ${
+                  isActive ? 'text-[#C9363E] font-semibold' : 'text-[#574B46]'
+                }`
+              }
+            >
+              <Icon className="w-4 h-4" />
+              <span>{item.label}</span>
+            </NavLink>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          aria-label="More navigation options"
+          className="relative flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#574B46]"
+        >
+          <MoreHorizontal className="w-4 h-4" />
+          <span>More</span>
+          {unreadCount > 0 && (
+            <span className="absolute top-1 right-2 w-2 h-2 rounded-full bg-[#C9363E]" />
+          )}
+        </button>
+      </nav>
     </div>
   );
 };
