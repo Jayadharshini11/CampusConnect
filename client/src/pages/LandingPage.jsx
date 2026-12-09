@@ -19,6 +19,7 @@ import { Avatar } from '../components/UI';
 export const LandingPage = () => {
   const { isAuthenticated, user } = useAuth();
   const [discoverOpen, setDiscoverOpen] = useState(false);
+  const [featuresOpen, setFeaturesOpen] = useState(false);
 
   const features = [
     {
@@ -90,7 +91,10 @@ export const LandingPage = () => {
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setDiscoverOpen((prev) => !prev)}
+                onClick={() => {
+                  setDiscoverOpen((prev) => !prev);
+                  setFeaturesOpen(false);
+                }}
                 className="inline-flex items-center gap-1 hover:text-[#211C1A] transition-colors"
               >
                 Discover
@@ -133,12 +137,47 @@ export const LandingPage = () => {
                 </div>
               )}
             </div>
-            <a href="#features" className="hover:text-[#211C1A] transition-colors">
-              Features
-            </a>
-            <Link to="/feed" className="hover:text-[#211C1A] transition-colors">
-              Community
-            </Link>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setFeaturesOpen((prev) => !prev);
+                  setDiscoverOpen(false);
+                }}
+                className="inline-flex items-center gap-1 hover:text-[#211C1A] transition-colors"
+              >
+                Features
+                <ChevronDown className="w-3.5 h-3.5" />
+              </button>
+              {featuresOpen && (
+                <div className="absolute left-0 mt-2 w-48 bg-white border border-[#EADFD2] rounded-xl shadow-lg py-1.5 z-40">
+                  <Link
+                    to="/events"
+                    onClick={() => setFeaturesOpen(false)}
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#211C1A] hover:bg-[#FFF8E7]"
+                  >
+                    <Calendar className="w-4 h-4 text-[#C9363E]" />
+                    Events
+                  </Link>
+                  <Link
+                    to="/chat"
+                    onClick={() => setFeaturesOpen(false)}
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#211C1A] hover:bg-[#FFF8E7]"
+                  >
+                    <MessageSquare className="w-4 h-4 text-[#C9363E]" />
+                    Messages
+                  </Link>
+                  <Link
+                    to="/students"
+                    onClick={() => setFeaturesOpen(false)}
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#211C1A] hover:bg-[#FFF8E7]"
+                  >
+                    <Users className="w-4 h-4 text-[#C9363E]" />
+                    Explore Students
+                  </Link>
+                </div>
+              )}
+            </div>
           </nav>
 
           <div className="flex items-center gap-3">
