@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   GraduationCap,
@@ -9,6 +10,7 @@ import {
   ShieldCheck,
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { HeroSection } from '../components/HeroSection';
@@ -16,6 +18,7 @@ import { Avatar } from '../components/UI';
 
 export const LandingPage = () => {
   const { isAuthenticated, user } = useAuth();
+  const [discoverOpen, setDiscoverOpen] = useState(false);
 
   const features = [
     {
@@ -84,9 +87,52 @@ export const LandingPage = () => {
             <a href="#home" className="hover:text-[#211C1A] transition-colors">
               Home
             </a>
-            <Link to="/students" className="hover:text-[#211C1A] transition-colors">
-              Discover
-            </Link>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setDiscoverOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1 hover:text-[#211C1A] transition-colors"
+              >
+                Discover
+                <ChevronDown className="w-3.5 h-3.5" />
+              </button>
+              {discoverOpen && (
+                <div className="absolute left-0 mt-2 w-48 bg-white border border-[#EADFD2] rounded-xl shadow-lg py-1.5 z-40">
+                  <Link
+                    to="/projects"
+                    onClick={() => setDiscoverOpen(false)}
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#211C1A] hover:bg-[#FFF8E7]"
+                  >
+                    <FolderGit2 className="w-4 h-4 text-[#C9363E]" />
+                    Projects
+                  </Link>
+                  <Link
+                    to="/teams"
+                    onClick={() => setDiscoverOpen(false)}
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#211C1A] hover:bg-[#FFF8E7]"
+                  >
+                    <UsersRound className="w-4 h-4 text-[#C9363E]" />
+                    Teams
+                  </Link>
+                  <Link
+                    to="/events"
+                    onClick={() => setDiscoverOpen(false)}
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#211C1A] hover:bg-[#FFF8E7]"
+                  >
+                    <Calendar className="w-4 h-4 text-[#C9363E]" />
+                    Events
+                  </Link>
+                  <Link
+                    to="/students"
+                    onClick={() => setDiscoverOpen(false)}
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#211C1A] hover:bg-[#FFF8E7]"
+                  >
+                    <Users className="w-4 h-4 text-[#C9363E]" />
+                    Students
+                  </Link>
+                </div>
+              )}
+            </div>
             <a href="#features" className="hover:text-[#211C1A] transition-colors">
               Features
             </a>
