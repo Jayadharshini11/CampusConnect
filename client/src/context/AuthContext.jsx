@@ -26,6 +26,7 @@ export const AuthProvider = ({ children }) => {
           const meRes = await authApi.me();
           if (mounted) {
             setUser(meRes.data.data.user);
+            setLoading(false);
             return;
           }
         } catch {
