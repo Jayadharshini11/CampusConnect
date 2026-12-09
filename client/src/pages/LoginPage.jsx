@@ -28,12 +28,16 @@ export const LoginPage = () => {
     }
     if (token) {
       setAccessToken(token);
+      setSubmitting(true);
       authApi
         .me()
         .then(() => {
-          window.location.href = '/feed';
+          window.location.replace('/feed');
         })
-        .catch(() => setError('❌ Google sign-in failed.'));
+        .catch(() => {
+          setSubmitting(false);
+          setError('❌ Google sign-in failed. Please try again.');
+        });
     }
   }, [searchParams]);
 
