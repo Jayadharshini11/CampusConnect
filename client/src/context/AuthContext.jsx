@@ -20,23 +20,17 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     let mounted = true;
     const restoreSession = async () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const urlToken = urlParams.get('token');
-      if (urlToken) {
-        setAccessToken(urlToken);
+      const existingToken = getAccessToken();
+      if (existingToken) {
         try {
           const meRes = await authApi.me();
           if (mounted) {
             setUser(meRes.data.data.user);
-            window.history.replaceState({}, '', window.location.pathname);
             return;
           }
         } catch {
-          setAccessToken(null);
-        } finally {
-          if (mounted) setLoading(false);
+          // token expired, try refresh cookie below
         }
-        return;
       }
 
       try {
@@ -47,18 +41,6 @@ export const AuthProvider = ({ children }) => {
           setUser(fetchedUser);
         }
       } catch {
-        const existingToken = getAccessToken();
-        if (existingToken) {
-          try {
-            const meRes = await authApi.me();
-            if (mounted) {
-              setUser(meRes.data.data.user);
-              return;
-            }
-          } catch {
-            // fall through to clear session
-          }
-        }
         if (mounted) {
           setAccessToken(null);
           setUser(null);

@@ -3,6 +3,12 @@ import axios from 'axios';
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
 
 const TOKEN_KEY = 'cc_access_token';
+const urlParams = new URLSearchParams(window.location.search);
+const oauthToken = urlParams.get('token');
+if (oauthToken) {
+  sessionStorage.setItem(TOKEN_KEY, oauthToken);
+  window.history.replaceState({}, '', window.location.pathname);
+}
 let accessToken = sessionStorage.getItem(TOKEN_KEY) || null;
 let onUnauthorizedCallback = null;
 
