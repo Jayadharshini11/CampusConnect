@@ -127,12 +127,12 @@ export const HeroSection = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full max-w-[560px]"
+                className="w-full max-w-[540px] aspect-[4/3] overflow-hidden rounded-2xl border border-[#EADFD2] shadow-sm bg-[#FFFDF9]"
               >
                 <img
                   src={studentsCollabImg}
                   alt="College students collaborating around a laptop"
-                  className="w-full h-auto rounded-2xl border border-[#EADFD2] shadow-sm object-contain"
+                  className="w-full h-full object-cover scale-[1.19]"
                 />
               </motion.div>
             </div>
