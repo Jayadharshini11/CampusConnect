@@ -47,13 +47,13 @@ export const TeamsPage = () => {
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#211C1A]">Teams</h1>
-          <p className="text-xs text-[#574B46]">Organize members and collaborate on campus.</p>
+          <h1 className="text-xl font-bold text-[#E2E8ED]">Teams</h1>
+          <p className="text-xs text-[#AAB7C4]">Organize members and collaborate on campus.</p>
         </div>
         <button
           type="button"
           onClick={() => setShowForm(!showForm)}
-          className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold hover:bg-[#B83235] flex items-center gap-1.5"
+          className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold hover:bg-[#863845] flex items-center gap-1.5"
         >
           <Plus className="w-4 h-4" /> Create Team
         </button>
@@ -64,13 +64,13 @@ export const TeamsPage = () => {
       {showForm && (
         <form
           onSubmit={handleCreate}
-          className="bg-white border border-[#EADFD2] rounded-xl p-5 space-y-3"
+          className="bg-[#253545] border border-[#34404D] rounded-xl p-5 space-y-3"
         >
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Team name"
-            className="w-full px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg"
+            className="w-full px-3.5 py-2 text-sm border border-[#34404D] rounded-lg"
             required
           />
           <textarea
@@ -78,19 +78,19 @@ export const TeamsPage = () => {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Team description (optional)"
-            className="w-full px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg"
+            className="w-full px-3.5 py-2 text-sm border border-[#34404D] rounded-lg"
           />
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="px-4 py-2 text-xs text-[#574B46]"
+              className="px-4 py-2 text-xs text-[#AAB7C4]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold"
             >
               Save Team
             </button>
@@ -114,13 +114,13 @@ export const TeamsPage = () => {
             <Link
               key={t._id}
               to={`/teams/${t._id}`}
-              className="bg-white border border-[#EADFD2] rounded-xl p-5 hover:border-[#C9363E]/40 transition-colors"
+              className="bg-[#253545] border border-[#34404D] rounded-xl p-5 hover:border-[#8299AC] transition-colors"
             >
-              <h2 className="text-base font-semibold text-[#211C1A]">{t.name}</h2>
+              <h2 className="text-base font-semibold text-[#E2E8ED]">{t.name}</h2>
               {t.description && (
-                <p className="text-xs text-[#574B46] mt-1 line-clamp-2">{t.description}</p>
+                <p className="text-xs text-[#AAB7C4] mt-1 line-clamp-2">{t.description}</p>
               )}
-              <p className="text-xs text-[#0F766E] font-medium mt-3">
+              <p className="text-xs text-[#DCE8F0] font-medium mt-3">
                 Leader: {t.leaderId?.name || 'Student'} · {t.members?.length || 1} members
               </p>
             </Link>

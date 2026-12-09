@@ -80,7 +80,7 @@ export const TeamDetailPage = () => {
       <button
         type="button"
         onClick={() => navigate('/teams')}
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#574B46] hover:text-[#211C1A]"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#AAB7C4] hover:text-[#E2E8ED]"
       >
         <ArrowLeft className="w-4 h-4" /> Back to Teams
       </button>
@@ -88,17 +88,17 @@ export const TeamDetailPage = () => {
       <Alert type="error" message={error} onClose={() => setError('')} />
       <Alert type="success" message={success} onClose={() => setSuccess('')} />
 
-      <div className="bg-white border border-[#EADFD2] rounded-xl p-6 space-y-4">
+      <div className="bg-[#253545] border border-[#34404D] rounded-xl p-6 space-y-4">
         <div>
-          <h1 className="text-xl font-bold text-[#211C1A]">{team.name}</h1>
-          {team.description && <p className="text-sm text-[#574B46] mt-1">{team.description}</p>}
-          <p className="text-xs font-medium text-[#0F766E] mt-2">
+          <h1 className="text-xl font-bold text-[#E2E8ED]">{team.name}</h1>
+          {team.description && <p className="text-sm text-[#AAB7C4] mt-1">{team.description}</p>}
+          <p className="text-xs font-medium text-[#DCE8F0] mt-2">
             Team Leader: {team.leaderId?.name}
           </p>
         </div>
 
-        <div className="pt-4 border-t border-[#EADFD2] space-y-3">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#574B46]">
+        <div className="pt-4 border-t border-[#34404D] space-y-3">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#AAB7C4]">
             Members ({team.members?.length || 0})
           </h2>
           {(team.members || []).map((m) => {
@@ -110,20 +110,20 @@ export const TeamDetailPage = () => {
             return (
               <div
                 key={memberId}
-                className="flex items-center justify-between p-3 rounded-lg bg-[#FFF8E7] border border-[#EADFD2]"
+                className="flex items-center justify-between p-3 rounded-lg bg-[#1D2A38] border border-[#34404D]"
               >
                 <div className="flex items-center gap-2.5">
                   <Avatar name={m.userId?.name} size="sm" />
                   <div>
-                    <p className="text-sm font-medium text-[#211C1A]">{m.userId?.name}</p>
-                    <p className="text-xs text-[#574B46] capitalize">{m.role}</p>
+                    <p className="text-sm font-medium text-[#E2E8ED]">{m.userId?.name}</p>
+                    <p className="text-xs text-[#AAB7C4] capitalize">{m.role}</p>
                   </div>
                 </div>
                 {canRemove && (
                   <button
                     type="button"
                     onClick={() => handleRemoveMember(memberId)}
-                    className="p-1.5 rounded-lg text-[#574B46] hover:text-red-600"
+                    className="p-1.5 rounded-lg text-[#AAB7C4] hover:text-red-600"
                     title="Remove member"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -135,13 +135,13 @@ export const TeamDetailPage = () => {
         </div>
 
         {isLeader && (
-          <form onSubmit={handleAddMember} className="pt-4 border-t border-[#EADFD2] space-y-2">
-            <label className="block text-xs font-semibold text-[#211C1A]">Add Team Member</label>
+          <form onSubmit={handleAddMember} className="pt-4 border-t border-[#34404D] space-y-2">
+            <label className="block text-xs font-semibold text-[#E2E8ED]">Add Team Member</label>
             <div className="flex flex-wrap gap-2">
               <select
                 value={selectedUserId}
                 onChange={(e) => setSelectedUserId(e.target.value)}
-                className="flex-1 min-w-[180px] px-3 py-2 text-xs border border-[#EADFD2] rounded-lg"
+                className="flex-1 min-w-[180px] px-3 py-2 text-xs border border-[#34404D] rounded-lg"
                 required
               >
                 <option value="">Select a student...</option>
@@ -155,11 +155,11 @@ export const TeamDetailPage = () => {
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
                 placeholder="Role (e.g. Frontend)"
-                className="px-3 py-2 text-xs border border-[#EADFD2] rounded-lg"
+                className="px-3 py-2 text-xs border border-[#34404D] rounded-lg"
               />
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold flex items-center gap-1"
+                className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold flex items-center gap-1"
               >
                 <UserPlus className="w-3.5 h-3.5" /> Add
               </button>

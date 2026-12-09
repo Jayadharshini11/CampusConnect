@@ -7,7 +7,7 @@ export const ProtectedRoute = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FFF8E7]">
+      <div className="min-h-screen flex items-center justify-center bg-[#101820]">
         <Spinner size="lg" />
       </div>
     );
@@ -25,7 +25,7 @@ export const RoleRoute = ({ allowedRoles }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FFF8E7]">
+      <div className="min-h-screen flex items-center justify-center bg-[#101820]">
         <Spinner size="lg" />
       </div>
     );

@@ -147,7 +147,7 @@ export const FeedPage = () => {
       {/* Create Post Card */}
       <form
         onSubmit={handleCreatePost}
-        className="bg-white border border-[#EADFD2] rounded-xl p-5 space-y-3"
+        className="bg-[#253545] border border-[#34404D] rounded-xl p-5 space-y-3"
       >
         <div className="flex items-center gap-3">
           <Avatar name={user?.name} src={user?.avatarUrl} size="md" />
@@ -155,7 +155,7 @@ export const FeedPage = () => {
             value={newPost.title}
             onChange={(e) => setNewPost({ ...newPost, title: e.target.value })}
             placeholder="Share an idea, announcement, or opportunity..."
-            className="flex-1 px-3.5 py-2 text-sm bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+            className="flex-1 px-3.5 py-2 text-sm bg-[#1D2A38] border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
             required
           />
         </div>
@@ -164,7 +164,7 @@ export const FeedPage = () => {
           value={newPost.content}
           onChange={(e) => setNewPost({ ...newPost, content: e.target.value })}
           placeholder="Write your post details..."
-          className="w-full px-3.5 py-2 text-sm bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+          className="w-full px-3.5 py-2 text-sm bg-[#1D2A38] border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
           required
         />
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -172,7 +172,7 @@ export const FeedPage = () => {
             <select
               value={newPost.category}
               onChange={(e) => setNewPost({ ...newPost, category: e.target.value })}
-              className="px-3 py-1.5 text-xs font-medium bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+              className="px-3 py-1.5 text-xs font-medium bg-[#1D2A38] border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
             >
               <option value="general">General</option>
               <option value="idea">Idea</option>
@@ -183,13 +183,13 @@ export const FeedPage = () => {
               value={newPost.tags}
               onChange={(e) => setNewPost({ ...newPost, tags: e.target.value })}
               placeholder="Tags (comma-separated)"
-              className="px-3 py-1.5 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+              className="px-3 py-1.5 text-xs bg-[#1D2A38] border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
             />
           </div>
           <button
             type="submit"
             disabled={creating}
-            className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold hover:bg-[#B83235] disabled:opacity-60 flex items-center gap-1.5"
+            className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold hover:bg-[#863845] disabled:opacity-60 flex items-center gap-1.5"
           >
             {creating && <Spinner size="sm" className="text-white" />}
             Post
@@ -212,8 +212,8 @@ export const FeedPage = () => {
             onClick={() => setCategory(tab.value)}
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
               category === tab.value
-                ? 'bg-[#C9363E] text-white border-[#C9363E]'
-                : 'bg-white text-[#574B46] border-[#EADFD2] hover:text-[#211C1A]'
+                ? 'bg-[#702D38] text-white border-[#8299AC]'
+                : 'bg-[#253545] text-[#AAB7C4] border-[#34404D] hover:text-[#E2E8ED]'
             }`}
           >
             {tab.label}
@@ -242,16 +242,16 @@ export const FeedPage = () => {
             return (
               <article
                 key={post._id}
-                className="bg-white border border-[#EADFD2] rounded-xl p-5 space-y-3"
+                className="bg-[#253545] border border-[#34404D] rounded-xl p-5 space-y-3"
               >
                 <div className="flex items-start justify-between gap-3">
                   <Link to={`/profile/${author._id}`} className="flex items-center gap-3 group">
                     <Avatar name={author.name} src={author.avatarUrl} size="md" />
                     <div>
-                      <p className="text-sm font-semibold text-[#211C1A] group-hover:text-[#C9363E]">
+                      <p className="text-sm font-semibold text-[#E2E8ED] group-hover:text-[#8299AC]">
                         {author.name || 'Student'}
                       </p>
-                      <p className="text-xs text-[#574B46]">
+                      <p className="text-xs text-[#AAB7C4]">
                         {author.department || 'Campus'} ·{' '}
                         {new Date(post.createdAt).toLocaleDateString()}
                       </p>
@@ -259,14 +259,14 @@ export const FeedPage = () => {
                   </Link>
 
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[#FFF8E7] border border-[#EADFD2] text-[#574B46] capitalize">
+                    <span className="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[#1D2A38] border border-[#34404D] text-[#AAB7C4] capitalize">
                       {post.category}
                     </span>
                     {(isOwner || isAdmin) && (
                       <button
                         type="button"
                         onClick={() => handleDeletePost(post._id)}
-                        className="p-1.5 rounded-lg text-[#574B46] hover:text-red-600 hover:bg-red-50"
+                        className="p-1.5 rounded-lg text-[#AAB7C4] hover:text-red-600 hover:bg-red-50"
                         title="Delete post"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -276,8 +276,8 @@ export const FeedPage = () => {
                 </div>
 
                 <div>
-                  <h2 className="text-base font-semibold text-[#211C1A]">{post.title}</h2>
-                  <p className="text-sm text-[#211C1A]/90 mt-1 whitespace-pre-line leading-relaxed">
+                  <h2 className="text-base font-semibold text-[#E2E8ED]">{post.title}</h2>
+                  <p className="text-sm text-[#E2E8ED]/90 mt-1 whitespace-pre-line leading-relaxed">
                     {post.content}
                   </p>
                 </div>
@@ -287,7 +287,7 @@ export const FeedPage = () => {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 text-[11px] rounded bg-[#C9363E]/10 text-[#C9363E] font-medium"
+                        className="px-2 py-0.5 text-[11px] rounded bg-[#702D38]/30 text-[#8299AC] font-medium"
                       >
                         #{tag}
                       </span>
@@ -295,12 +295,12 @@ export const FeedPage = () => {
                   </div>
                 )}
 
-                <div className="pt-2 border-t border-[#EADFD2] flex items-center gap-5">
+                <div className="pt-2 border-t border-[#34404D] flex items-center gap-5">
                   <button
                     type="button"
                     onClick={() => handleToggleLike(post._id)}
                     className={`flex items-center gap-1.5 text-xs font-medium ${
-                      isLiked ? 'text-red-600' : 'text-[#574B46] hover:text-[#211C1A]'
+                      isLiked ? 'text-red-600' : 'text-[#AAB7C4] hover:text-[#E2E8ED]'
                     }`}
                   >
                     <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} />
@@ -310,7 +310,7 @@ export const FeedPage = () => {
                   <button
                     type="button"
                     onClick={() => toggleComments(post._id)}
-                    className="flex items-center gap-1.5 text-xs font-medium text-[#574B46] hover:text-[#211C1A]"
+                    className="flex items-center gap-1.5 text-xs font-medium text-[#AAB7C4] hover:text-[#E2E8ED]"
                   >
                     <MessageCircle className="w-4 h-4" />
                     {post.commentsCount || 0} Comments
@@ -318,16 +318,16 @@ export const FeedPage = () => {
                 </div>
 
                 {openComments[post._id] && (
-                  <div className="pt-3 border-t border-[#EADFD2] space-y-3">
+                  <div className="pt-3 border-t border-[#34404D] space-y-3">
                     <div className="space-y-2.5 max-h-60 overflow-y-auto">
                       {(commentsByPost[post._id] || []).map((c) => (
                         <div key={c._id} className="flex items-start gap-2.5 text-xs">
                           <Avatar name={c.authorId?.name} src={c.authorId?.avatarUrl} size="sm" />
-                          <div className="flex-1 bg-[#FFF8E7] border border-[#EADFD2] rounded-lg px-3 py-2">
-                            <span className="font-semibold text-[#211C1A]">
+                          <div className="flex-1 bg-[#1D2A38] border border-[#34404D] rounded-lg px-3 py-2">
+                            <span className="font-semibold text-[#E2E8ED]">
                               {c.authorId?.name || 'Student'}
                             </span>
-                            <p className="text-[#211C1A]/90 mt-0.5">{c.content}</p>
+                            <p className="text-[#E2E8ED]/90 mt-0.5">{c.content}</p>
                           </div>
                         </div>
                       ))}
@@ -340,11 +340,11 @@ export const FeedPage = () => {
                           setCommentText((prev) => ({ ...prev, [post._id]: e.target.value }))
                         }
                         placeholder="Write a comment..."
-                        className="flex-1 px-3 py-1.5 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                        className="flex-1 px-3 py-1.5 text-xs bg-[#1D2A38] border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
                       />
                       <button
                         type="submit"
-                        className="px-3 py-1.5 rounded-lg bg-[#C9363E] text-white text-xs font-medium hover:bg-[#B83235]"
+                        className="px-3 py-1.5 rounded-lg bg-[#702D38] text-white text-xs font-medium hover:bg-[#863845]"
                       >
                         <Send className="w-3.5 h-3.5" />
                       </button>
@@ -360,7 +360,7 @@ export const FeedPage = () => {
               <button
                 type="button"
                 onClick={() => fetchPosts(pagination.page + 1, true)}
-                className="px-5 py-2 rounded-lg bg-white border border-[#EADFD2] text-xs font-semibold text-[#211C1A] hover:bg-[#F1F5F9]"
+                className="px-5 py-2 rounded-lg bg-[#253545] border border-[#34404D] text-xs font-semibold text-[#E2E8ED] hover:bg-[#F1F5F9]"
               >
                 Load more posts
               </button>

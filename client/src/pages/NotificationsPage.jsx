@@ -48,12 +48,12 @@ export const NotificationsPage = () => {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-[#211C1A]">Notifications</h1>
+        <h1 className="text-xl font-bold text-[#E2E8ED]">Notifications</h1>
         {notifications.some((n) => !n.isRead) && (
           <button
             type="button"
             onClick={handleMarkAll}
-            className="px-3.5 py-1.5 rounded-lg bg-white border border-[#EADFD2] text-xs font-semibold text-[#C9363E] hover:bg-[#FFF8E7] flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-lg bg-[#253545] border border-[#34404D] text-xs font-semibold text-[#8299AC] hover:bg-[#1D2A38] flex items-center gap-1.5"
           >
             <CheckCheck className="w-4 h-4" /> Mark all as read
           </button>
@@ -77,14 +77,14 @@ export const NotificationsPage = () => {
           {notifications.map((n) => (
             <div
               key={n._id}
-              className={`bg-white border rounded-xl p-4 flex items-start justify-between gap-3 ${
-                n.isRead ? 'border-[#EADFD2]' : 'border-[#C9363E]/40 bg-[#C9363E]/[0.02]'
+              className={`bg-[#253545] border rounded-xl p-4 flex items-start justify-between gap-3 ${
+                n.isRead ? 'border-[#34404D]' : 'border-[#8299AC] bg-[#702D38]/[0.02]'
               }`}
             >
               <div>
-                <p className="text-sm font-semibold text-[#211C1A]">{n.title}</p>
-                {n.body && <p className="text-xs text-[#574B46] mt-0.5">{n.body}</p>}
-                <p className="text-[11px] text-[#574B46] mt-1">
+                <p className="text-sm font-semibold text-[#E2E8ED]">{n.title}</p>
+                {n.body && <p className="text-xs text-[#AAB7C4] mt-0.5">{n.body}</p>}
+                <p className="text-[11px] text-[#AAB7C4] mt-1">
                   {new Date(n.createdAt).toLocaleString()}
                 </p>
               </div>
@@ -92,7 +92,7 @@ export const NotificationsPage = () => {
                 <button
                   type="button"
                   onClick={() => handleMarkRead(n._id)}
-                  className="text-xs font-semibold text-[#C9363E] hover:underline shrink-0"
+                  className="text-xs font-semibold text-[#8299AC] hover:underline shrink-0"
                 >
                   Mark read
                 </button>

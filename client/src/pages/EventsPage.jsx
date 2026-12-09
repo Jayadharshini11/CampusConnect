@@ -83,13 +83,13 @@ export const EventsPage = () => {
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#211C1A]">Campus Events</h1>
-          <p className="text-xs text-[#574B46]">Workshops, hackathons, and student meetups.</p>
+          <h1 className="text-xl font-bold text-[#E2E8ED]">Campus Events</h1>
+          <p className="text-xs text-[#AAB7C4]">Workshops, hackathons, and student meetups.</p>
         </div>
         <button
           type="button"
           onClick={() => setShowForm(!showForm)}
-          className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold hover:bg-[#B83235] flex items-center gap-1.5"
+          className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold hover:bg-[#863845] flex items-center gap-1.5"
         >
           <Plus className="w-4 h-4" /> Create Event
         </button>
@@ -101,13 +101,13 @@ export const EventsPage = () => {
       {showForm && (
         <form
           onSubmit={handleCreate}
-          className="bg-white border border-[#EADFD2] rounded-xl p-5 space-y-3"
+          className="bg-[#253545] border border-[#34404D] rounded-xl p-5 space-y-3"
         >
           <input
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
             placeholder="Event title"
-            className="w-full px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg"
+            className="w-full px-3.5 py-2 text-sm border border-[#34404D] rounded-lg"
             required
           />
           <textarea
@@ -115,7 +115,7 @@ export const EventsPage = () => {
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             placeholder="Event description (min 10 chars)"
-            className="w-full px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg"
+            className="w-full px-3.5 py-2 text-sm border border-[#34404D] rounded-lg"
             required
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -123,7 +123,7 @@ export const EventsPage = () => {
               value={form.location}
               onChange={(e) => setForm({ ...form, location: e.target.value })}
               placeholder="Location (e.g. Main Auditorium)"
-              className="px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg"
+              className="px-3.5 py-2 text-sm border border-[#34404D] rounded-lg"
               required
             />
             <input
@@ -132,27 +132,27 @@ export const EventsPage = () => {
               value={form.capacity}
               onChange={(e) => setForm({ ...form, capacity: e.target.value })}
               placeholder="Capacity"
-              className="px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg"
+              className="px-3.5 py-2 text-sm border border-[#34404D] rounded-lg"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs text-[#574B46] mb-1">Starts At</label>
+              <label className="block text-xs text-[#AAB7C4] mb-1">Starts At</label>
               <input
                 type="datetime-local"
                 value={form.startsAt}
                 onChange={(e) => setForm({ ...form, startsAt: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-[#EADFD2] rounded-lg"
+                className="w-full px-3 py-2 text-xs border border-[#34404D] rounded-lg"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs text-[#574B46] mb-1">Ends At</label>
+              <label className="block text-xs text-[#AAB7C4] mb-1">Ends At</label>
               <input
                 type="datetime-local"
                 value={form.endsAt}
                 onChange={(e) => setForm({ ...form, endsAt: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-[#EADFD2] rounded-lg"
+                className="w-full px-3 py-2 text-xs border border-[#34404D] rounded-lg"
                 required
               />
             </div>
@@ -161,13 +161,13 @@ export const EventsPage = () => {
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="px-4 py-2 text-xs text-[#574B46]"
+              className="px-4 py-2 text-xs text-[#AAB7C4]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold"
             >
               Publish Event
             </button>
@@ -181,8 +181,8 @@ export const EventsPage = () => {
           onClick={() => setUpcomingOnly(false)}
           className={`px-3.5 py-1.5 rounded-full text-xs font-medium border ${
             !upcomingOnly
-              ? 'bg-[#C9363E] text-white border-[#C9363E]'
-              : 'bg-white text-[#574B46] border-[#EADFD2]'
+              ? 'bg-[#702D38] text-white border-[#8299AC]'
+              : 'bg-[#253545] text-[#AAB7C4] border-[#34404D]'
           }`}
         >
           All Events
@@ -192,8 +192,8 @@ export const EventsPage = () => {
           onClick={() => setUpcomingOnly(true)}
           className={`px-3.5 py-1.5 rounded-full text-xs font-medium border ${
             upcomingOnly
-              ? 'bg-[#C9363E] text-white border-[#C9363E]'
-              : 'bg-white text-[#574B46] border-[#EADFD2]'
+              ? 'bg-[#702D38] text-white border-[#8299AC]'
+              : 'bg-[#253545] text-[#AAB7C4] border-[#34404D]'
           }`}
         >
           Upcoming
@@ -217,12 +217,12 @@ export const EventsPage = () => {
             return (
               <div
                 key={ev._id}
-                className="bg-white border border-[#EADFD2] rounded-xl p-5 space-y-3"
+                className="bg-[#253545] border border-[#34404D] rounded-xl p-5 space-y-3"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-base font-semibold text-[#211C1A]">{ev.title}</h2>
-                    <p className="text-xs text-[#574B46]">
+                    <h2 className="text-base font-semibold text-[#E2E8ED]">{ev.title}</h2>
+                    <p className="text-xs text-[#AAB7C4]">
                       Organized by {ev.organizerId?.name || 'Student'}
                     </p>
                   </div>
@@ -231,15 +231,15 @@ export const EventsPage = () => {
                     onClick={() => handleRegisterToggle(ev)}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold ${
                       isRegistered
-                        ? 'bg-[#0F766E]/10 text-[#0F766E]'
-                        : 'bg-[#C9363E] text-white hover:bg-[#B83235]'
+                        ? 'bg-[#1D2A38] text-[#DCE8F0]'
+                        : 'bg-[#702D38] text-white hover:bg-[#863845]'
                     }`}
                   >
                     {isRegistered ? 'Registered (Leave)' : 'Register'}
                   </button>
                 </div>
-                <p className="text-sm text-[#574B46]">{ev.description}</p>
-                <div className="flex flex-wrap items-center gap-4 text-xs text-[#574B46] pt-1">
+                <p className="text-sm text-[#AAB7C4]">{ev.description}</p>
+                <div className="flex flex-wrap items-center gap-4 text-xs text-[#AAB7C4] pt-1">
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5" />
                     {new Date(ev.startsAt).toLocaleString()}

@@ -102,21 +102,21 @@ export const StudentsPage = () => {
 
       {/* Incoming Requests */}
       {incoming.length > 0 && (
-        <div className="bg-white border border-[#EADFD2] rounded-xl p-5 space-y-3">
-          <h2 className="text-sm font-semibold text-[#211C1A]">
+        <div className="bg-[#253545] border border-[#34404D] rounded-xl p-5 space-y-3">
+          <h2 className="text-sm font-semibold text-[#E2E8ED]">
             Pending Connection Requests ({incoming.length})
           </h2>
           <div className="space-y-2.5">
             {incoming.map((req) => (
               <div
                 key={req._id}
-                className="flex items-center justify-between gap-3 p-3 rounded-lg bg-[#FFF8E7] border border-[#EADFD2]"
+                className="flex items-center justify-between gap-3 p-3 rounded-lg bg-[#1D2A38] border border-[#34404D]"
               >
                 <div className="flex items-center gap-3">
                   <Avatar name={req.requesterId?.name} src={req.requesterId?.avatarUrl} size="sm" />
                   <div>
-                    <p className="text-sm font-semibold text-[#211C1A]">{req.requesterId?.name}</p>
-                    <p className="text-xs text-[#574B46]">
+                    <p className="text-sm font-semibold text-[#E2E8ED]">{req.requesterId?.name}</p>
+                    <p className="text-xs text-[#AAB7C4]">
                       {req.requesterId?.department || 'Student'}
                     </p>
                   </div>
@@ -125,14 +125,14 @@ export const StudentsPage = () => {
                   <button
                     type="button"
                     onClick={() => handleRespond(req._id, 'accept')}
-                    className="px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-semibold hover:opacity-90 flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-lg bg-[#702D38] text-white text-xs font-semibold hover:opacity-90 flex items-center gap-1"
                   >
                     <Check className="w-3.5 h-3.5" /> Accept
                   </button>
                   <button
                     type="button"
                     onClick={() => handleRespond(req._id, 'reject')}
-                    className="px-3 py-1.5 rounded-lg bg-white border border-[#EADFD2] text-xs font-semibold text-[#574B46] hover:text-red-600 flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-lg bg-[#253545] border border-[#34404D] text-xs font-semibold text-[#AAB7C4] hover:text-red-600 flex items-center gap-1"
                   >
                     <X className="w-3.5 h-3.5" /> Reject
                   </button>
@@ -144,7 +144,7 @@ export const StudentsPage = () => {
       )}
 
       {/* Search & Filters */}
-      <div className="bg-white border border-[#EADFD2] rounded-xl p-4 space-y-3">
+      <div className="bg-[#253545] border border-[#34404D] rounded-xl p-4 space-y-3">
         <form
           onSubmit={handleFilter}
           className="grid grid-cols-1 sm:grid-cols-4 gap-3"
@@ -153,23 +153,23 @@ export const StudentsPage = () => {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search name..."
-            className="px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+            className="px-3 py-2 text-xs bg-[#1D2A38] border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
           />
           <input
             value={department}
             onChange={(e) => setDepartment(e.target.value)}
             placeholder="Department (e.g. CS)"
-            className="px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+            className="px-3 py-2 text-xs bg-[#1D2A38] border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
           />
           <input
             value={skill}
             onChange={(e) => setSkill(e.target.value)}
             placeholder="Skill (e.g. React)"
-            className="px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+            className="px-3 py-2 text-xs bg-[#1D2A38] border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold hover:bg-[#B83235] flex items-center justify-center gap-1.5"
+            className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold hover:bg-[#863845] flex items-center justify-center gap-1.5"
           >
             <Search className="w-3.5 h-3.5" /> Filter
           </button>
@@ -177,7 +177,7 @@ export const StudentsPage = () => {
 
         {/* One-Click Skill & Department Chips */}
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-[11px] font-semibold text-[#8C7B75] mr-1">Skills:</span>
+          <span className="text-[11px] font-semibold text-[#AAB7C4] mr-1">Skills:</span>
           {QUICK_SKILLS.map((s) => {
             const active = skill.toLowerCase() === s.toLowerCase();
             return (
@@ -191,15 +191,15 @@ export const StudentsPage = () => {
                 }}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${
                   active
-                    ? 'bg-[#C9363E] text-white border-[#C9363E]'
-                    : 'bg-[#FFF8E7] text-[#574B46] border-[#EADFD2] hover:border-[#C9363E]'
+                    ? 'bg-[#702D38] text-white border-[#8299AC]'
+                    : 'bg-[#1D2A38] text-[#AAB7C4] border-[#34404D] hover:border-[#8299AC]'
                 }`}
               >
                 {s}
               </button>
             );
           })}
-          <span className="text-[11px] font-semibold text-[#8C7B75] ml-2 mr-1">Dept:</span>
+          <span className="text-[11px] font-semibold text-[#AAB7C4] ml-2 mr-1">Dept:</span>
           {QUICK_DEPTS.map((d) => {
             const active = department.toLowerCase() === d.toLowerCase();
             return (
@@ -213,8 +213,8 @@ export const StudentsPage = () => {
                 }}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${
                   active
-                    ? 'bg-[#0F766E] text-white border-[#0F766E]'
-                    : 'bg-[#FFF8E7] text-[#574B46] border-[#EADFD2] hover:border-[#0F766E]'
+                    ? 'bg-[#702D38] text-white border-[#8299AC]'
+                    : 'bg-[#1D2A38] text-[#AAB7C4] border-[#34404D] hover:border-[#8299AC]'
                 }`}
               >
                 {d}
@@ -224,8 +224,8 @@ export const StudentsPage = () => {
         </div>
 
         {/* Collaboration Intent Filter */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#F3EAE0]">
-          <span className="text-[11px] font-semibold text-[#8C7B75] mr-1">Looking for:</span>
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#34404D]">
+          <span className="text-[11px] font-semibold text-[#AAB7C4] mr-1">Looking for:</span>
           {INTENTS.map((item) => {
             const active = intent === item.label;
             return (
@@ -236,7 +236,7 @@ export const StudentsPage = () => {
                 className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${
                   active
                     ? 'bg-[#211C1A] text-white border-[#211C1A]'
-                    : 'bg-white text-[#574B46] border-[#EADFD2] hover:border-[#211C1A]'
+                    : 'bg-[#253545] text-[#AAB7C4] border-[#34404D] hover:border-[#211C1A]'
                 }`}
               >
                 {item.label}
@@ -253,7 +253,7 @@ export const StudentsPage = () => {
                 setIntent('All');
                 loadData({ q: '', department: '', skill: '' });
               }}
-              className="ml-auto text-[11px] font-semibold text-[#C9363E] hover:underline"
+              className="ml-auto text-[11px] font-semibold text-[#8299AC] hover:underline"
             >
               Clear all
             </button>
@@ -296,7 +296,7 @@ export const StudentsPage = () => {
             return (
               <div
                 key={s._id}
-                className="bg-white border border-[#EADFD2] rounded-xl p-5 flex flex-col justify-between gap-4"
+                className="bg-[#253545] border border-[#34404D] rounded-xl p-5 flex flex-col justify-between gap-4"
               >
                 <div>
                   <div className="flex items-start gap-3">
@@ -304,25 +304,25 @@ export const StudentsPage = () => {
                     <div className="min-w-0">
                       <Link
                         to={`/profile/${s._id}`}
-                        className="text-sm font-semibold text-[#211C1A] hover:text-[#C9363E] truncate block"
+                        className="text-sm font-semibold text-[#E2E8ED] hover:text-[#8299AC] truncate block"
                       >
                         {s.name}
                       </Link>
-                      <p className="text-xs text-[#574B46]">
+                      <p className="text-xs text-[#AAB7C4]">
                         {s.department || 'Student'}
                         {s.graduationYear ? ` · Class of ${s.graduationYear}` : ''}
                       </p>
                     </div>
                   </div>
 
-                  {s.bio && <p className="text-xs text-[#574B46] mt-3 line-clamp-2">{s.bio}</p>}
+                  {s.bio && <p className="text-xs text-[#AAB7C4] mt-3 line-clamp-2">{s.bio}</p>}
 
                   {s.skills?.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mt-3">
                       {s.skills.slice(0, 4).map((sk) => (
                         <span
                           key={sk}
-                          className="px-2 py-0.5 text-[11px] rounded bg-[#FFF8E7] border border-[#EADFD2] text-[#211C1A]"
+                          className="px-2 py-0.5 text-[11px] rounded bg-[#1D2A38] border border-[#34404D] text-[#E2E8ED]"
                         >
                           {sk}
                         </span>
@@ -331,10 +331,10 @@ export const StudentsPage = () => {
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-[#EADFD2] flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-[#34404D] flex items-center justify-between gap-2">
                   <Link
                     to={`/profile/${s._id}`}
-                    className="text-xs font-medium text-[#574B46] hover:text-[#211C1A]"
+                    className="text-xs font-medium text-[#AAB7C4] hover:text-[#E2E8ED]"
                   >
                     View Profile
                   </Link>
@@ -342,19 +342,19 @@ export const StudentsPage = () => {
                   {isConnected ? (
                     <Link
                       to={`/chat?userId=${s._id}`}
-                      className="px-3 py-1.5 rounded-lg bg-[#0F766E]/10 text-[#0F766E] text-xs font-semibold flex items-center gap-1"
+                      className="px-3 py-1.5 rounded-lg bg-[#1D2A38] text-[#DCE8F0] text-xs font-semibold flex items-center gap-1"
                     >
                       <MessageSquare className="w-3.5 h-3.5" /> Message
                     </Link>
                   ) : isSent ? (
-                    <span className="px-3 py-1.5 rounded-lg bg-[#FFF8E7] border border-[#EADFD2] text-xs font-medium text-[#574B46]">
+                    <span className="px-3 py-1.5 rounded-lg bg-[#1D2A38] border border-[#34404D] text-xs font-medium text-[#AAB7C4]">
                       Request Sent
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => handleConnect(s._id)}
-                      className="px-3 py-1.5 rounded-lg bg-[#C9363E] text-white text-xs font-semibold hover:bg-[#B83235] flex items-center gap-1"
+                      className="px-3 py-1.5 rounded-lg bg-[#702D38] text-white text-xs font-semibold hover:bg-[#863845] flex items-center gap-1"
                     >
                       <UserPlus className="w-3.5 h-3.5" /> Connect
                     </button>

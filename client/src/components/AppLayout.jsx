@@ -124,10 +124,10 @@ export const AppLayout = () => {
         className={({ isActive }) =>
           `group relative flex items-center ${
             isCollapsed ? 'justify-center px-2' : 'justify-between px-3'
-          } py-2 rounded-lg text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9363E] ${
+          } py-2 rounded-lg text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8299AC] ${
             isActive
-              ? 'bg-[#FCE8E4] text-[#B83235] font-semibold'
-              : 'text-[#574B46] hover:bg-[#FFF8E7] hover:text-[#211C1A]'
+              ? 'bg-[#702D38] text-white font-semibold'
+              : 'text-[#AAB7C4] hover:bg-[#1D2A38] hover:text-[#E2E8ED]'
           }`
         }
       >
@@ -136,21 +136,21 @@ export const AppLayout = () => {
             <span className="flex items-center gap-2.5 min-w-0">
               <Icon
                 className={`w-4 h-4 shrink-0 ${
-                  isActive ? 'text-[#C9363E]' : 'text-[#574B46] group-hover:text-[#211C1A]'
+                  isActive ? 'text-[#DCE8F0]' : 'text-[#8299AC] group-hover:text-[#DCE8F0]'
                 }`}
               />
               {!isCollapsed && <span className="truncate">{item.label}</span>}
             </span>
             {item.badge > 0 &&
               (isCollapsed ? (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#C9363E]" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#DCE8F0]" />
               ) : (
-                <span className="px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-[#C9363E] text-white leading-none">
+                <span className="px-1.5 py-0.5 text-[11px] font-semibold rounded-md bg-[#1D2A38] text-[#DCE8F0] border border-[#34404D] leading-none">
                   {item.badge}
                 </span>
               ))}
             {isCollapsed && (
-              <span className="pointer-events-none hidden lg:group-hover:block absolute left-full ml-2.5 px-2.5 py-1 rounded-md bg-[#211C1A] text-white text-xs font-medium whitespace-nowrap shadow-md z-50">
+              <span className="pointer-events-none hidden lg:group-hover:block absolute left-full ml-2.5 px-2.5 py-1 rounded-md bg-[#101820] border border-[#34404D] text-[#E2E8ED] text-xs font-medium whitespace-nowrap shadow-md z-50">
                 {item.label}
               </span>
             )}
@@ -171,7 +171,7 @@ export const AppLayout = () => {
             }`}
           >
             {!isCollapsed && (
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8C7B75]">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8299AC]">
                 Navigation
               </span>
             )}
@@ -180,7 +180,7 @@ export const AppLayout = () => {
               onClick={() => setCollapsed((prev) => !prev)}
               aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              className="p-1.5 rounded-lg text-[#574B46] hover:bg-[#FFF8E7] hover:text-[#211C1A] transition-colors focus-visible:outline-2 focus-visible:outline-[#C9363E]"
+              className="p-1.5 rounded-lg text-[#8299AC] hover:bg-[#1D2A38] hover:text-[#E2E8ED] transition-colors focus-visible:outline-2 focus-visible:outline-[#8299AC]"
             >
               {isCollapsed ? (
                 <PanelLeftOpen className="w-4 h-4" />
@@ -196,11 +196,11 @@ export const AppLayout = () => {
           {navGroups.map((group) => (
             <div key={group.title} className="space-y-1">
               {!isCollapsed ? (
-                <p className="px-3 text-[10px] font-semibold uppercase tracking-wider text-[#8C7B75]">
+                <p className="px-3 text-[10px] font-semibold uppercase tracking-wider text-[#8299AC]">
                   {group.title}
                 </p>
               ) : (
-                <div className="mx-2 border-t border-[#EADFD2]/70" />
+                <div className="mx-2 border-t border-[#34404D]" />
               )}
               <div className="space-y-0.5">
                 {group.items.map((item) => renderNavLink(item, isCollapsed, onClick))}
@@ -209,9 +209,9 @@ export const AppLayout = () => {
           ))}
 
           {adminItems.length > 0 && (
-            <div className="space-y-1 pt-2 border-t border-[#EADFD2]">
+            <div className="space-y-1 pt-2 border-t border-[#34404D]">
               {!isCollapsed && (
-                <p className="px-3 text-[10px] font-semibold uppercase tracking-wider text-[#8C7B75]">
+                <p className="px-3 text-[10px] font-semibold uppercase tracking-wider text-[#8299AC]">
                   ADMINISTRATION
                 </p>
               )}
@@ -224,13 +224,13 @@ export const AppLayout = () => {
       </div>
 
       {/* Bottom Account Section */}
-      <div className="pt-3 border-t border-[#EADFD2] space-y-1">
+      <div className="pt-3 border-t border-[#34404D] space-y-1">
         {!isCollapsed && (
-          <div className="flex items-center gap-2.5 px-2.5 py-2 mb-1 rounded-lg bg-[#FFF8E7]/70 border border-[#EADFD2]/70">
+          <div className="flex items-center gap-2.5 px-2.5 py-2 mb-1 rounded-lg bg-[#1D2A38] border border-[#34404D]">
             <Avatar name={user?.name} src={user?.avatarUrl} size="sm" />
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-[#211C1A] truncate">{user?.name}</p>
-              <p className="text-[11px] text-[#756761] truncate">
+              <p className="text-xs font-semibold text-[#E2E8ED] truncate">{user?.name}</p>
+              <p className="text-[11px] text-[#AAB7C4] truncate">
                 {user?.department || user?.role?.replace('_', ' ')}
               </p>
             </div>
@@ -244,12 +244,12 @@ export const AppLayout = () => {
           aria-label="Logout"
           className={`group relative w-full flex items-center ${
             isCollapsed ? 'justify-center px-2' : 'gap-2.5 px-3'
-          } py-2 rounded-lg text-[13px] font-medium text-[#B83235] hover:bg-[#FCE8E4]/70 transition-colors focus-visible:outline-2 focus-visible:outline-[#C9363E]`}
+          } py-2 rounded-lg text-[13px] font-medium text-[#DCE8F0] hover:bg-[#702D38]/50 transition-colors focus-visible:outline-2 focus-visible:outline-[#8299AC]`}
         >
-          <LogOut className="w-4 h-4 shrink-0" />
+          <LogOut className="w-4 h-4 shrink-0 text-[#8299AC]" />
           {!isCollapsed && <span>Logout</span>}
           {isCollapsed && (
-            <span className="pointer-events-none hidden lg:group-hover:block absolute left-full ml-2.5 px-2.5 py-1 rounded-md bg-[#211C1A] text-white text-xs font-medium whitespace-nowrap shadow-md z-50">
+            <span className="pointer-events-none hidden lg:group-hover:block absolute left-full ml-2.5 px-2.5 py-1 rounded-md bg-[#101820] border border-[#34404D] text-[#E2E8ED] text-xs font-medium whitespace-nowrap shadow-md z-50">
               Logout
             </span>
           )}
@@ -259,21 +259,21 @@ export const AppLayout = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#FFF8E7] text-[#211C1A]">
+    <div className="min-h-screen bg-[#101820] text-[#E2E8ED]">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 bg-[#FFF8E7]/90 backdrop-blur-md border-b border-[#EADFD2]">
+      <header className="sticky top-0 z-30 bg-[#1D2A38]/95 backdrop-blur-md border-b border-[#34404D]">
         <div className="w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 rounded-lg text-[#574B46] hover:bg-[#FDF1DD]"
+              className="md:hidden p-2 rounded-lg text-[#8299AC] hover:bg-[#253545] hover:text-[#E2E8ED]"
               aria-label="Toggle menu"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
-            <Link to="/feed" className="flex items-center gap-2 font-bold text-lg text-[#211C1A]">
-              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#B83235] to-[#C9363E] text-white flex items-center justify-center shadow-xs">
+            <Link to="/feed" className="flex items-center gap-2 font-bold text-lg text-[#E2E8ED]">
+              <span className="w-8 h-8 rounded-lg bg-[#702D38] text-white flex items-center justify-center border border-[#8299AC]/20">
                 <GraduationCap className="w-5 h-5" />
               </span>
               <span>CampusConnect</span>
@@ -282,13 +282,13 @@ export const AppLayout = () => {
 
           <form onSubmit={handleSearch} className="hidden sm:flex flex-1 max-w-md">
             <div className="relative w-full">
-              <Search className="w-4 h-4 text-[#756761] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#8299AC] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search students by name, skill, or department..."
-                className="w-full pl-9 pr-4 py-2 text-sm bg-white border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full pl-9 pr-4 py-2 text-sm bg-[#101820] text-[#E2E8ED] placeholder:text-[#8299AC]/70 border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
               />
             </div>
           </form>
@@ -296,22 +296,22 @@ export const AppLayout = () => {
           <div className="flex items-center gap-3">
             <Link
               to="/notifications"
-              className="relative p-2 rounded-lg text-[#574B46] hover:bg-[#FDF1DD] hover:text-[#211C1A]"
+              className="relative p-2 rounded-lg text-[#8299AC] hover:bg-[#253545] hover:text-[#E2E8ED]"
               aria-label="Notifications"
             >
               <Bell className="w-5 h-5" />
               {unreadCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#C9363E]" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#702D38] ring-2 ring-[#1D2A38]" />
               )}
             </Link>
             <Link
               to="/profile"
-              className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-lg hover:bg-[#F1F5F9]"
+              className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-lg hover:bg-[#253545] transition-colors"
             >
               <Avatar name={user?.name} src={user?.avatarUrl} size="sm" />
               <div className="hidden md:block text-left">
-                <p className="text-xs font-semibold text-[#211C1A] leading-tight">{user?.name}</p>
-                <p className="text-[11px] text-[#574B46] capitalize">
+                <p className="text-xs font-semibold text-[#E2E8ED] leading-tight">{user?.name}</p>
+                <p className="text-[11px] text-[#AAB7C4] capitalize">
                   {user?.role?.replace('_', ' ')}
                 </p>
               </div>
@@ -322,9 +322,9 @@ export const AppLayout = () => {
 
       {/* Mobile Drawer (More Menu) */}
       {mobileOpen && (
-        <div className="md:hidden fixed inset-0 z-40 bg-black/30" onClick={() => setMobileOpen(false)}>
+        <div className="md:hidden fixed inset-0 z-40 bg-black/60" onClick={() => setMobileOpen(false)}>
           <aside
-            className="w-72 h-full bg-white border-r border-[#EADFD2] p-4 overflow-y-auto pb-20"
+            className="w-72 h-full bg-[#1D2A38] border-r border-[#34404D] p-4 overflow-y-auto pb-20"
             onClick={(e) => e.stopPropagation()}
           >
             {renderSidebarContent(false, () => setMobileOpen(false))}
@@ -342,7 +342,7 @@ export const AppLayout = () => {
       >
         {/* Tablet & Desktop Collapsible Floating Sidebar */}
         <aside className="hidden md:block">
-          <div className="sticky top-20 h-[calc(100vh-6rem)] bg-white border border-[#EADFD2] rounded-xl p-2.5 shadow-sm shadow-[#211C1A]/5 transition-all">
+          <div className="sticky top-20 h-[calc(100vh-6rem)] bg-[#1D2A38] border border-[#34404D] rounded-xl p-2.5 shadow-sm transition-all">
             {renderSidebarContent(collapsed)}
           </div>
         </aside>
@@ -356,15 +356,15 @@ export const AppLayout = () => {
         <aside className="hidden lg:block space-y-5">
           <div className="sticky top-20 space-y-5">
             {/* Suggested Students */}
-            <div className="bg-white/95 backdrop-blur-md border border-[#EADFD2] rounded-2xl p-4 shadow-sm shadow-[#211C1A]/5">
+            <div className="bg-[#253545] border border-[#34404D] rounded-xl p-4">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-[#211C1A]">Students on Campus</h3>
-                <Link to="/students" className="text-xs font-medium text-[#C9363E] hover:underline">
+                <h3 className="text-sm font-semibold text-[#E2E8ED]">Students on Campus</h3>
+                <Link to="/students" className="text-xs font-medium text-[#8299AC] hover:text-[#DCE8F0]">
                   View all
                 </Link>
               </div>
               {suggestedStudents.length === 0 ? (
-                <p className="text-xs text-[#574B46]">No other students found yet.</p>
+                <p className="text-xs text-[#AAB7C4]">No other students found yet.</p>
               ) : (
                 <div className="space-y-3">
                   {suggestedStudents.map((s) => (
@@ -375,10 +375,10 @@ export const AppLayout = () => {
                     >
                       <Avatar name={s.name} src={s.avatarUrl} size="sm" />
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#211C1A] truncate group-hover:text-[#C9363E]">
+                        <p className="text-xs font-semibold text-[#E2E8ED] truncate group-hover:text-[#DCE8F0]">
                           {s.name}
                         </p>
-                        <p className="text-[11px] text-[#574B46] truncate">
+                        <p className="text-[11px] text-[#AAB7C4] truncate">
                           {s.department || 'Student'}
                         </p>
                       </div>
@@ -389,25 +389,25 @@ export const AppLayout = () => {
             </div>
 
             {/* Upcoming Events */}
-            <div className="bg-white border border-[#EADFD2] rounded-xl p-4">
+            <div className="bg-[#253545] border border-[#34404D] rounded-xl p-4">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-[#211C1A]">Upcoming Events</h3>
-                <Link to="/events" className="text-xs font-medium text-[#C9363E] hover:underline">
+                <h3 className="text-sm font-semibold text-[#E2E8ED]">Upcoming Events</h3>
+                <Link to="/events" className="text-xs font-medium text-[#8299AC] hover:text-[#DCE8F0]">
                   See all
                 </Link>
               </div>
               {upcomingEvents.length === 0 ? (
-                <p className="text-xs text-[#574B46]">No upcoming events scheduled.</p>
+                <p className="text-xs text-[#AAB7C4]">No upcoming events scheduled.</p>
               ) : (
                 <div className="space-y-3">
                   {upcomingEvents.map((ev) => (
                     <Link
                       key={ev._id}
                       to="/events"
-                      className="block p-2.5 rounded-lg bg-[#FFF8E7] border border-[#EADFD2] hover:border-[#C9363E]/40"
+                      className="block p-2.5 rounded-lg bg-[#1D2A38] border border-[#34404D] hover:border-[#8299AC]/60 transition-colors"
                     >
-                      <p className="text-xs font-semibold text-[#211C1A] truncate">{ev.title}</p>
-                      <p className="text-[11px] text-[#574B46] mt-0.5">
+                      <p className="text-xs font-semibold text-[#E2E8ED] truncate">{ev.title}</p>
+                      <p className="text-[11px] text-[#AAB7C4] mt-0.5">
                         {new Date(ev.startsAt).toLocaleDateString()} · {ev.location}
                       </p>
                     </Link>
@@ -422,7 +422,7 @@ export const AppLayout = () => {
       {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#EADFD2] px-2 py-1.5 flex items-center justify-around"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#1D2A38]/95 backdrop-blur-md border-t border-[#34404D] px-2 py-1.5 flex items-center justify-around"
       >
         {[
           { to: '/feed', label: 'Home', icon: Home },
@@ -437,7 +437,7 @@ export const AppLayout = () => {
               to={item.to}
               className={({ isActive }) =>
                 `flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors ${
-                  isActive ? 'text-[#C9363E] font-semibold' : 'text-[#574B46]'
+                  isActive ? 'text-[#DCE8F0] bg-[#702D38]' : 'text-[#8299AC]'
                 }`
               }
             >
@@ -450,12 +450,12 @@ export const AppLayout = () => {
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-label="More navigation options"
-          className="relative flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#574B46]"
+          className="relative flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#8299AC]"
         >
           <MoreHorizontal className="w-4 h-4" />
           <span>More</span>
           {unreadCount > 0 && (
-            <span className="absolute top-1 right-2 w-2 h-2 rounded-full bg-[#C9363E]" />
+            <span className="absolute top-1 right-2 w-2 h-2 rounded-full bg-[#DCE8F0]" />
           )}
         </button>
       </nav>

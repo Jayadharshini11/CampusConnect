@@ -27,17 +27,17 @@ export const ForgotPasswordPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF8E7] flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-white border border-[#EADFD2] rounded-2xl p-8 shadow-sm">
-        <Link to="/" className="flex items-center gap-2 font-bold text-lg text-[#211C1A] mb-6">
-          <span className="w-8 h-8 rounded-lg bg-[#C9363E] text-white flex items-center justify-center">
+    <div className="min-h-screen bg-[#1D2A38] flex items-center justify-center px-4">
+      <div className="w-full max-w-md bg-[#253545] border border-[#34404D] rounded-2xl p-8 shadow-sm">
+        <Link to="/" className="flex items-center gap-2 font-bold text-lg text-[#E2E8ED] mb-6">
+          <span className="w-8 h-8 rounded-lg bg-[#702D38] text-white flex items-center justify-center">
             <GraduationCap className="w-5 h-5" />
           </span>
           <span>CampusConnect</span>
         </Link>
 
-        <h1 className="text-2xl font-bold text-[#211C1A]">Forgot password</h1>
-        <p className="text-sm text-[#574B46] mt-1 mb-6">
+        <h1 className="text-2xl font-bold text-[#E2E8ED]">Forgot password</h1>
+        <p className="text-sm text-[#AAB7C4] mt-1 mb-6">
           Enter your email to receive password reset instructions.
         </p>
 
@@ -46,31 +46,31 @@ export const ForgotPasswordPage = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div>
-            <label className="block text-sm font-medium text-[#211C1A] mb-1">Email</label>
+            <label className="block text-sm font-medium text-[#E2E8ED] mb-1">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@college.edu"
-              className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+              className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
               required
             />
           </div>
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#C9363E] text-white text-sm font-semibold hover:bg-[#B83235] disabled:opacity-60 flex items-center justify-center gap-2"
+            className="w-full py-2.5 px-4 rounded-lg bg-[#702D38] text-white text-sm font-semibold hover:bg-[#863845] disabled:opacity-60 flex items-center justify-center gap-2"
           >
             {submitting && <Spinner size="sm" className="text-white" />}
             Send Reset Instructions
           </button>
         </form>
 
-        <div className="flex justify-between text-sm text-[#574B46] mt-6">
-          <Link to="/login" className="text-[#C9363E] hover:underline">
+        <div className="flex justify-between text-sm text-[#AAB7C4] mt-6">
+          <Link to="/login" className="text-[#8299AC] hover:underline">
             Back to Login
           </Link>
-          <Link to="/reset-password" className="text-[#C9363E] hover:underline">
+          <Link to="/reset-password" className="text-[#8299AC] hover:underline">
             Have a reset token?
           </Link>
         </div>

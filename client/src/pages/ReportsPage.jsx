@@ -44,11 +44,11 @@ export const ReportsPage = () => {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-[#211C1A]">Moderation Reports</h1>
+        <h1 className="text-xl font-bold text-[#E2E8ED]">Moderation Reports</h1>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-1.5 text-xs bg-white border border-[#EADFD2] rounded-lg"
+          className="px-3 py-1.5 text-xs bg-[#253545] border border-[#34404D] rounded-lg"
         >
           <option value="">All Statuses</option>
           <option value="pending">Pending</option>
@@ -76,18 +76,18 @@ export const ReportsPage = () => {
           {reports.map((r) => (
             <div
               key={r._id}
-              className="bg-white border border-[#EADFD2] rounded-xl p-4 space-y-2"
+              className="bg-[#253545] border border-[#34404D] rounded-xl p-4 space-y-2"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase text-[#0F766E]">
+                <span className="text-xs font-semibold uppercase text-[#DCE8F0]">
                   {r.targetType}
                 </span>
-                <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-[#FFF8E7] border border-[#EADFD2] capitalize">
+                <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-[#1D2A38] border border-[#34404D] capitalize">
                   {r.status}
                 </span>
               </div>
-              <p className="text-sm text-[#211C1A]">{r.reason}</p>
-              <p className="text-xs text-[#574B46]">
+              <p className="text-sm text-[#E2E8ED]">{r.reason}</p>
+              <p className="text-xs text-[#AAB7C4]">
                 Reported by {r.reporterId?.name || 'User'} ·{' '}
                 {new Date(r.createdAt).toLocaleDateString()}
               </p>
@@ -96,14 +96,14 @@ export const ReportsPage = () => {
                   <button
                     type="button"
                     onClick={() => handleResolve(r._id, 'resolved')}
-                    className="px-3 py-1 rounded-lg bg-[#0F766E] text-white text-xs font-semibold"
+                    className="px-3 py-1 rounded-lg bg-[#702D38] text-white text-xs font-semibold"
                   >
                     Resolve
                   </button>
                   <button
                     type="button"
                     onClick={() => handleResolve(r._id, 'dismissed')}
-                    className="px-3 py-1 rounded-lg bg-white border border-[#EADFD2] text-xs font-semibold text-[#574B46]"
+                    className="px-3 py-1 rounded-lg bg-[#253545] border border-[#34404D] text-xs font-semibold text-[#AAB7C4]"
                   >
                     Dismiss
                   </button>

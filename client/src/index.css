@@ -1,9 +1,30 @@
 @import "tailwindcss";
 
+:root {
+  --color-primary-bg: #101820;
+  --color-secondary-bg: #1D2A38;
+  --color-card: #253545;
+  --color-burgundy: #702D38;
+  --color-burgundy-hover: #863845;
+  --color-ice-blue: #8299AC;
+  --color-soft-ice: #DCE8F0;
+  --color-text-primary: #E2E8ED;
+  --color-text-secondary: #AAB7C4;
+  --color-border: #34404D;
+}
+
 @layer base {
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #FFF8E7;
-    color: #211C1A;
+    background-color: var(--color-primary-bg);
+    color: var(--color-text-primary);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Manrope', 'Inter', sans-serif;
+  }
+
+  input, select, textarea {
+    color-scheme: dark;
   }
 }

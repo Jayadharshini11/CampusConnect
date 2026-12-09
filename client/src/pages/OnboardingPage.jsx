@@ -49,10 +49,10 @@ export const OnboardingPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF8E7] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-xl bg-white border border-[#EADFD2] rounded-2xl p-8 shadow-sm">
-        <h1 className="text-2xl font-bold text-[#211C1A]">Complete your student profile</h1>
-        <p className="text-sm text-[#574B46] mt-1 mb-6">
+    <div className="min-h-screen bg-[#1D2A38] flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-xl bg-[#253545] border border-[#34404D] rounded-2xl p-8 shadow-sm">
+        <h1 className="text-2xl font-bold text-[#E2E8ED]">Complete your student profile</h1>
+        <p className="text-sm text-[#AAB7C4] mt-1 mb-6">
           Help classmates and project leads discover your skills and interests.
         </p>
 
@@ -60,7 +60,7 @@ export const OnboardingPage = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div>
-            <label className="block text-sm font-medium text-[#211C1A] mb-1">
+            <label className="block text-sm font-medium text-[#E2E8ED] mb-1">
               Profile Picture URL (optional)
             </label>
             <input
@@ -68,64 +68,64 @@ export const OnboardingPage = () => {
               value={form.avatarUrl}
               onChange={(e) => setForm({ ...form, avatarUrl: e.target.value })}
               placeholder="https://example.com/avatar.jpg"
-              className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+              className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#211C1A] mb-1">Bio</label>
+            <label className="block text-sm font-medium text-[#E2E8ED] mb-1">Bio</label>
             <textarea
               rows={3}
               value={form.bio}
               onChange={(e) => setForm({ ...form, bio: e.target.value })}
               placeholder="Tell your campus about what you're learning and building..."
-              className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+              className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#211C1A] mb-1">
+            <label className="block text-sm font-medium text-[#E2E8ED] mb-1">
               Skills (comma-separated)
             </label>
             <input
               value={form.skills}
               onChange={(e) => setForm({ ...form, skills: e.target.value })}
               placeholder="React, Node.js, Python, UI/UX"
-              className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+              className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#211C1A] mb-1">
+            <label className="block text-sm font-medium text-[#E2E8ED] mb-1">
               Interests (comma-separated)
             </label>
             <input
               value={form.interests}
               onChange={(e) => setForm({ ...form, interests: e.target.value })}
               placeholder="Hackathons, AI, Open Source"
-              className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+              className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">GitHub URL</label>
+              <label className="block text-sm font-medium text-[#E2E8ED] mb-1">GitHub URL</label>
               <input
                 type="url"
                 value={form.githubUrl}
                 onChange={(e) => setForm({ ...form, githubUrl: e.target.value })}
                 placeholder="https://github.com/username"
-                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">LinkedIn URL</label>
+              <label className="block text-sm font-medium text-[#E2E8ED] mb-1">LinkedIn URL</label>
               <input
                 type="url"
                 value={form.linkedinUrl}
                 onChange={(e) => setForm({ ...form, linkedinUrl: e.target.value })}
                 placeholder="https://linkedin.com/in/username"
-                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
               />
             </div>
           </div>
@@ -134,14 +134,14 @@ export const OnboardingPage = () => {
             <button
               type="button"
               onClick={() => navigate('/feed')}
-              className="text-sm font-medium text-[#574B46] hover:text-[#211C1A]"
+              className="text-sm font-medium text-[#AAB7C4] hover:text-[#E2E8ED]"
             >
               Skip for now
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 rounded-lg bg-[#C9363E] text-white text-sm font-semibold hover:bg-[#B83235] disabled:opacity-60 flex items-center gap-2"
+              className="px-6 py-2.5 rounded-lg bg-[#702D38] text-white text-sm font-semibold hover:bg-[#863845] disabled:opacity-60 flex items-center gap-2"
             >
               {saving && <Spinner size="sm" className="text-white" />}
               Save & Continue

@@ -66,75 +66,75 @@ export const SettingsPage = () => {
   };
 
   return (
-    <div className="bg-white border border-[#EADFD2] rounded-xl p-6 space-y-4">
-      <h1 className="text-lg font-bold text-[#211C1A]">Account Settings</h1>
-      <p className="text-sm text-[#574B46]">Update your password to keep your account secure.</p>
+    <div className="bg-[#253545] border border-[#34404D] rounded-xl p-6 space-y-4">
+      <h1 className="text-lg font-bold text-[#E2E8ED]">Account Settings</h1>
+      <p className="text-sm text-[#AAB7C4]">Update your password to keep your account secure.</p>
 
       <Alert type="error" message={error} onClose={() => setError('')} />
       <Alert type="success" message={success} onClose={() => setSuccess('')} />
 
       <form onSubmit={handleSubmit} className="space-y-4 max-w-md">
         <div>
-          <label className="block text-xs font-medium text-[#211C1A] mb-1">
+          <label className="block text-xs font-medium text-[#E2E8ED] mb-1">
             Current Password
           </label>
           <input
             type="password"
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            className="w-full px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+            className="w-full px-3.5 py-2 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
             required
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#211C1A] mb-1">New Password</label>
+          <label className="block text-xs font-medium text-[#E2E8ED] mb-1">New Password</label>
           <input
             type="password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="w-full px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+            className="w-full px-3.5 py-2 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
             required
           />
         </div>
         <button
           type="submit"
           disabled={saving}
-          className="px-5 py-2 rounded-lg bg-[#C9363E] text-white text-sm font-semibold hover:bg-[#B83235] disabled:opacity-60 flex items-center gap-2"
+          className="px-5 py-2 rounded-lg bg-[#702D38] text-white text-sm font-semibold hover:bg-[#863845] disabled:opacity-60 flex items-center gap-2"
         >
           {saving && <Spinner size="sm" className="text-white" />}
           Update Password
         </button>
       </form>
 
-      <hr className="border-[#EADFD2] my-6" />
+      <hr className="border-[#34404D] my-6" />
 
       {/* Student Preferences & Services */}
       <div className="space-y-4 max-w-xl">
         <div>
-          <h2 className="text-base font-bold text-[#211C1A]">Student Services & Preferences</h2>
-          <p className="text-xs text-[#574B46]">
+          <h2 className="text-base font-bold text-[#E2E8ED]">Student Services & Preferences</h2>
+          <p className="text-xs text-[#AAB7C4]">
             Signed in as <span className="font-semibold">{user?.email}</span> ({user?.department || 'Student'})
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-[#211C1A] mb-1">Profile Visibility</label>
+            <label className="block text-xs font-medium text-[#E2E8ED] mb-1">Profile Visibility</label>
             <select
               value={prefs.visibility}
               onChange={(e) => updatePref('visibility', e.target.value)}
-              className="w-full px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg"
+              className="w-full px-3 py-2 text-xs bg-[#1D2A38] border border-[#34404D] rounded-lg"
             >
               <option value="campus">Visible to Campus</option>
               <option value="connections">Connections Only</option>
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#211C1A] mb-1">Collaboration Status</label>
+            <label className="block text-xs font-medium text-[#E2E8ED] mb-1">Collaboration Status</label>
             <select
               value={prefs.availability}
               onChange={(e) => updatePref('availability', e.target.value)}
-              className="w-full px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg"
+              className="w-full px-3 py-2 text-xs bg-[#1D2A38] border border-[#34404D] rounded-lg"
             >
               <option value="open">Open to Projects & Hackathons</option>
               <option value="busy">Busy (Exams / Studying)</option>
@@ -143,31 +143,31 @@ export const SettingsPage = () => {
         </div>
 
         <div className="space-y-2 pt-2">
-          <label className="flex items-center justify-between p-3 rounded-lg bg-[#FFF8E7] border border-[#EADFD2] text-xs font-medium text-[#211C1A] cursor-pointer">
+          <label className="flex items-center justify-between p-3 rounded-lg bg-[#1D2A38] border border-[#34404D] text-xs font-medium text-[#E2E8ED] cursor-pointer">
             <span>Notify on Project Join Requests</span>
             <input
               type="checkbox"
               checked={prefs.notifyJoinRequests}
               onChange={(e) => updatePref('notifyJoinRequests', e.target.checked)}
-              className="accent-[#C9363E]"
+              className="accent-[#702D38]"
             />
           </label>
-          <label className="flex items-center justify-between p-3 rounded-lg bg-[#FFF8E7] border border-[#EADFD2] text-xs font-medium text-[#211C1A] cursor-pointer">
+          <label className="flex items-center justify-between p-3 rounded-lg bg-[#1D2A38] border border-[#34404D] text-xs font-medium text-[#E2E8ED] cursor-pointer">
             <span>Notify on Direct Messages</span>
             <input
               type="checkbox"
               checked={prefs.notifyMessages}
               onChange={(e) => updatePref('notifyMessages', e.target.checked)}
-              className="accent-[#C9363E]"
+              className="accent-[#702D38]"
             />
           </label>
-          <label className="flex items-center justify-between p-3 rounded-lg bg-[#FFF8E7] border border-[#EADFD2] text-xs font-medium text-[#211C1A] cursor-pointer">
+          <label className="flex items-center justify-between p-3 rounded-lg bg-[#1D2A38] border border-[#34404D] text-xs font-medium text-[#E2E8ED] cursor-pointer">
             <span>Notify on Upcoming Campus Events</span>
             <input
               type="checkbox"
               checked={prefs.notifyEvents}
               onChange={(e) => updatePref('notifyEvents', e.target.checked)}
-              className="accent-[#C9363E]"
+              className="accent-[#702D38]"
             />
           </label>
         </div>

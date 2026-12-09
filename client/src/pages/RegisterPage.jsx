@@ -195,41 +195,41 @@ export const RegisterPage = () => {
   return (
     <div
       className="min-h-screen flex items-center justify-center px-4 py-12"
-      style={{ background: 'linear-gradient(120deg, #FFF8E7, #FDF1DD, #FCE8E4)' }}
+      style={{ background: 'linear-gradient(120deg, #101820, #1D2A38, #101820)' }}
     >
-      <div className="w-full max-w-lg bg-white border border-[#EADFD2] rounded-2xl p-8 shadow-sm">
-        <Link to="/" className="flex items-center gap-2 font-bold text-lg text-[#211C1A] mb-6">
-          <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#B83235] to-[#C9363E] text-white flex items-center justify-center">
+      <div className="w-full max-w-lg bg-[#253545] border border-[#34404D] rounded-2xl p-8 shadow-sm">
+        <Link to="/" className="flex items-center gap-2 font-bold text-lg text-[#E2E8ED] mb-6">
+          <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#702D38] to-[#863845] text-white flex items-center justify-center">
             <GraduationCap className="w-5 h-5" />
           </span>
           <span>CampusConnect</span>
         </Link>
 
-        <h1 className="text-2xl font-bold text-[#211C1A] mb-6">Create your student account</h1>
+        <h1 className="text-2xl font-bold text-[#E2E8ED] mb-6">Create your student account</h1>
 
         <Alert type="error" message={error} onClose={() => setError('')} />
 
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">First Name</label>
+              <label className="block text-sm font-medium text-[#E2E8ED] mb-1">First Name</label>
               <input
                 name="firstName"
                 value={form.firstName}
                 onChange={handleChange}
                 placeholder="Enter first name"
-                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">Last Name</label>
+              <label className="block text-sm font-medium text-[#E2E8ED] mb-1">Last Name</label>
               <input
                 name="lastName"
                 value={form.lastName}
                 onChange={handleChange}
                 placeholder="Enter last name"
-                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
                 required
               />
             </div>
@@ -237,11 +237,11 @@ export const RegisterPage = () => {
 
           {/* Searchable Tamil Nadu College Name Selector */}
           <div className="relative">
-            <label className="block text-sm font-medium text-[#211C1A] mb-1">
+            <label className="block text-sm font-medium text-[#E2E8ED] mb-1">
               College Name
             </label>
             <div className="relative">
-              <Search className="w-4 h-4 text-[#756761] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#AAB7C4] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={collegeSearch}
@@ -251,12 +251,12 @@ export const RegisterPage = () => {
                   setDropdownOpen(true);
                 }}
                 placeholder="Search by college, city, or code"
-                className="w-full pl-9 pr-9 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full pl-9 pr-9 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
               />
               <button
                 type="button"
                 onClick={() => setDropdownOpen((o) => !o)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#756761] hover:text-[#211C1A]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#AAB7C4] hover:text-[#E2E8ED]"
                 aria-label="Toggle college list"
               >
                 <ChevronDown className="w-4 h-4" />
@@ -264,10 +264,10 @@ export const RegisterPage = () => {
             </div>
 
             {dropdownOpen && (
-              <div className="absolute z-20 mt-1 w-full max-h-52 overflow-y-auto bg-white border border-[#EADFD2] rounded-xl shadow-lg">
+              <div className="absolute z-20 mt-1 w-full max-h-52 overflow-y-auto bg-[#253545] border border-[#34404D] rounded-xl shadow-lg">
                 {filteredColleges.length === 0 ? (
                   <div className="p-3 space-y-2">
-                    <p className="text-xs text-[#756761]">
+                    <p className="text-xs text-[#AAB7C4]">
                       College not in list? Click below to use and save it:
                     </p>
                     {collegeSearch.trim().length >= 2 && (
@@ -290,7 +290,7 @@ export const RegisterPage = () => {
                           }));
                           setDropdownOpen(false);
                         }}
-                        className="w-full text-left px-3 py-2 text-xs font-semibold rounded-lg bg-[#FFF8E7] border border-[#C9363E]/40 text-[#C9363E] hover:bg-[#FCE8E4] transition"
+                        className="w-full text-left px-3 py-2 text-xs font-semibold rounded-lg bg-[#1D2A38] border border-[#8299AC] text-[#8299AC] hover:bg-[#702D38]/30 transition"
                       >
                         + Use &amp; Save &ldquo;{collegeSearch.trim()}&rdquo;
                       </button>
@@ -302,10 +302,10 @@ export const RegisterPage = () => {
                       key={college.code}
                       type="button"
                       onClick={() => handleSelectCollege(college)}
-                      className="w-full text-left px-3.5 py-2 text-sm hover:bg-[#FFF8E7] flex items-center justify-between gap-2 border-b border-[#EADFD2]/50 last:border-b-0"
+                      className="w-full text-left px-3.5 py-2 text-sm hover:bg-[#1D2A38] flex items-center justify-between gap-2 border-b border-[#34404D] last:border-b-0"
                     >
-                      <span className="text-[#211C1A] font-medium truncate">{college.name}</span>
-                      <span className="text-xs font-semibold text-[#C9363E] bg-[#FCE8E4] px-2 py-0.5 rounded-md shrink-0">
+                      <span className="text-[#E2E8ED] font-medium truncate">{college.name}</span>
+                      <span className="text-xs font-semibold text-[#8299AC] bg-[#702D38]/30 px-2 py-0.5 rounded-md shrink-0">
                         {college.code}
                       </span>
                     </button>
@@ -317,7 +317,7 @@ export const RegisterPage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">
+              <label className="block text-sm font-medium text-[#E2E8ED] mb-1">
                 College Register Number
               </label>
               <input
@@ -325,12 +325,12 @@ export const RegisterPage = () => {
                 value={form.registerNumber}
                 onChange={handleChange}
                 placeholder="Enter register number"
-                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">
+              <label className="block text-sm font-medium text-[#E2E8ED] mb-1">
                 Graduation Year
               </label>
               <input
@@ -340,19 +340,19 @@ export const RegisterPage = () => {
                 onChange={handleChange}
                 min={2000}
                 max={2100}
-                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">Degree</label>
+              <label className="block text-sm font-medium text-[#E2E8ED] mb-1">Degree</label>
               <select
                 name="degree"
                 value={form.degree}
                 onChange={handleChange}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full px-3.5 py-2.5 text-sm bg-[#253545] border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
                 required
               >
                 <option value="">Select Degree</option>
@@ -371,12 +371,12 @@ export const RegisterPage = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">Branch</label>
+              <label className="block text-sm font-medium text-[#E2E8ED] mb-1">Branch</label>
               <select
                 name="department"
                 value={form.department}
                 onChange={handleChange}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full px-3.5 py-2.5 text-sm bg-[#253545] border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
                 required
               >
                 <option value="">Select Branch</option>
@@ -404,26 +404,26 @@ export const RegisterPage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">Phone Number</label>
+              <label className="block text-sm font-medium text-[#E2E8ED] mb-1">Phone Number</label>
               <input
                 type="tel"
                 name="phone"
                 value={form.phone}
                 onChange={handleChange}
                 placeholder="Enter phone number"
-                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#211C1A] mb-1">Email ID</label>
+              <label className="block text-sm font-medium text-[#E2E8ED] mb-1">Email ID</label>
               <input
                 type="email"
                 name="email"
                 value={form.email}
                 onChange={handleChange}
                 placeholder="Enter your email address"
-                className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
                 required
               />
             </div>
@@ -432,16 +432,16 @@ export const RegisterPage = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#C9363E] text-white text-sm font-semibold hover:bg-[#B83235] disabled:opacity-60 flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-2.5 px-4 rounded-lg bg-[#702D38] text-white text-sm font-semibold hover:bg-[#863845] disabled:opacity-60 flex items-center justify-center gap-2 transition-colors"
           >
             {submitting && <Spinner size="sm" className="text-white" />}
             {submitting ? 'Creating account...' : 'Create Account'}
           </button>
         </form>
 
-        <p className="text-sm text-[#574B46] text-center mt-6">
+        <p className="text-sm text-[#AAB7C4] text-center mt-6">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-[#C9363E] hover:underline">
+          <Link to="/login" className="font-semibold text-[#8299AC] hover:underline">
             Login
           </Link>
         </p>

@@ -86,13 +86,13 @@ export const ProjectsPage = () => {
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#211C1A]">Campus Projects</h1>
-          <p className="text-xs text-[#574B46]">Discover student-led projects or start your own.</p>
+          <h1 className="text-xl font-bold text-[#E2E8ED]">Campus Projects</h1>
+          <p className="text-xs text-[#AAB7C4]">Discover student-led projects or start your own.</p>
         </div>
         <button
           type="button"
           onClick={() => setShowForm(!showForm)}
-          className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold hover:bg-[#B83235] flex items-center gap-1.5"
+          className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold hover:bg-[#863845] flex items-center gap-1.5"
         >
           <Plus className="w-4 h-4" /> New Project
         </button>
@@ -103,13 +103,13 @@ export const ProjectsPage = () => {
       {showForm && (
         <form
           onSubmit={handleCreate}
-          className="bg-white border border-[#EADFD2] rounded-xl p-5 space-y-3"
+          className="bg-[#253545] border border-[#34404D] rounded-xl p-5 space-y-3"
         >
           <input
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
             placeholder="Project title"
-            className="w-full px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg"
+            className="w-full px-3.5 py-2 text-sm border border-[#34404D] rounded-lg"
             required
           />
           <textarea
@@ -117,7 +117,7 @@ export const ProjectsPage = () => {
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             placeholder="Describe the project goals and what help you need (min 10 chars)..."
-            className="w-full px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg"
+            className="w-full px-3.5 py-2 text-sm border border-[#34404D] rounded-lg"
             required
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -125,7 +125,7 @@ export const ProjectsPage = () => {
               value={form.techStack}
               onChange={(e) => setForm({ ...form, techStack: e.target.value })}
               placeholder="Tech stack (e.g. React, Node.js)"
-              className="px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg"
+              className="px-3.5 py-2 text-sm border border-[#34404D] rounded-lg"
             />
             <input
               type="number"
@@ -134,21 +134,21 @@ export const ProjectsPage = () => {
               value={form.maxMembers}
               onChange={(e) => setForm({ ...form, maxMembers: e.target.value })}
               placeholder="Max members"
-              className="px-3.5 py-2 text-sm border border-[#EADFD2] rounded-lg"
+              className="px-3.5 py-2 text-sm border border-[#34404D] rounded-lg"
             />
           </div>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="px-4 py-2 text-xs font-medium text-[#574B46]"
+              className="px-4 py-2 text-xs font-medium text-[#AAB7C4]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={creating}
-              className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold hover:bg-[#B83235] disabled:opacity-60"
+              className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold hover:bg-[#863845] disabled:opacity-60"
             >
               {creating ? 'Creating...' : 'Create Project'}
             </button>
@@ -162,18 +162,18 @@ export const ProjectsPage = () => {
           e.preventDefault();
           loadProjects();
         }}
-        className="bg-white border border-[#EADFD2] rounded-xl p-4 flex flex-wrap gap-3"
+        className="bg-[#253545] border border-[#34404D] rounded-xl p-4 flex flex-wrap gap-3"
       >
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search projects..."
-          className="flex-1 min-w-[180px] px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg"
+          className="flex-1 min-w-[180px] px-3 py-2 text-xs bg-[#1D2A38] border border-[#34404D] rounded-lg"
         />
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="px-3 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg"
+          className="px-3 py-2 text-xs bg-[#1D2A38] border border-[#34404D] rounded-lg"
         >
           <option value="">All Statuses</option>
           <option value="open">Open</option>
@@ -182,7 +182,7 @@ export const ProjectsPage = () => {
         </select>
         <button
           type="submit"
-          className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold flex items-center gap-1"
+          className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold flex items-center gap-1"
         >
           <Search className="w-3.5 h-3.5" /> Search
         </button>
@@ -210,51 +210,51 @@ export const ProjectsPage = () => {
             <Link
               key={p._id}
               to={`/projects/${p._id}`}
-              className="block bg-white border border-[#EADFD2] rounded-xl p-5 hover:border-[#C9363E]/40 transition-colors"
+              className="block bg-[#253545] border border-[#34404D] rounded-xl p-5 hover:border-[#8299AC] transition-colors"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-base font-semibold text-[#211C1A]">{p.title}</h2>
+                    <h2 className="text-base font-semibold text-[#E2E8ED]">{p.title}</h2>
                     {isOwner && (
-                      <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-[#C9363E]/10 text-[#C9363E]">
+                      <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-[#702D38]/30 text-[#8299AC]">
                         Owner
                       </span>
                     )}
                     {!isOwner && isTeammate && (
-                      <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-[#0F766E]/10 text-[#0F766E]">
+                      <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-[#1D2A38] text-[#DCE8F0]">
                         Teammate
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-[#574B46] mt-0.5">
+                  <p className="text-xs text-[#AAB7C4] mt-0.5">
                     By {p.ownerId?.name || 'Student'}
                   </p>
                 </div>
-                <span className="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-[#0F766E]/10 text-[#0F766E] capitalize">
+                <span className="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-[#1D2A38] text-[#DCE8F0] capitalize">
                   {p.status?.replace('_', ' ')}
                 </span>
               </div>
-              <p className="text-sm text-[#574B46] mt-2 line-clamp-2">{p.description}</p>
+              <p className="text-sm text-[#AAB7C4] mt-2 line-clamp-2">{p.description}</p>
               <div className="flex flex-wrap items-center justify-between gap-3 mt-4">
                 <div className="flex flex-wrap gap-1.5">
                   {(p.techStack || []).slice(0, 5).map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 text-[11px] rounded bg-[#FFF8E7] border border-[#EADFD2] text-[#211C1A]"
+                      className="px-2 py-0.5 text-[11px] rounded bg-[#1D2A38] border border-[#34404D] text-[#E2E8ED]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center gap-1 text-xs text-[#574B46]">
+                  <span className="inline-flex items-center gap-1 text-xs text-[#AAB7C4]">
                     <Users className="w-3.5 h-3.5" />
                     {memberCount}/{p.maxMembers} members
                     {spotsLeft > 0 ? (
-                      <span className="text-[#0F766E] font-medium">({spotsLeft} spots left)</span>
+                      <span className="text-[#DCE8F0] font-medium">({spotsLeft} spots left)</span>
                     ) : (
-                      <span className="text-[#8C7B75]">(Full)</span>
+                      <span className="text-[#AAB7C4]">(Full)</span>
                     )}
                   </span>
                   {!isOwner && !isTeammate && spotsLeft > 0 && (
@@ -264,8 +264,8 @@ export const ProjectsPage = () => {
                       onClick={(e) => handleQuickJoin(e, p._id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                         isRequested
-                          ? 'bg-[#EADFD2] text-[#574B46] cursor-default'
-                          : 'bg-[#C9363E] text-white hover:bg-[#B83235]'
+                          ? 'bg-[#EADFD2] text-[#AAB7C4] cursor-default'
+                          : 'bg-[#702D38] text-white hover:bg-[#863845]'
                       }`}
                     >
                       {isRequested ? 'Request Sent' : 'Request to Join'}

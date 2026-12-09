@@ -105,7 +105,7 @@ export const ChatPage = () => {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-[#211C1A]">Messages</h1>
+        <h1 className="text-xl font-bold text-[#E2E8ED]">Messages</h1>
         <span
           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${
             connected ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
@@ -123,25 +123,25 @@ export const ChatPage = () => {
           <Spinner size="lg" />
         </div>
       ) : (
-        <div className="bg-white border border-[#EADFD2] rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 h-[540px]">
+        <div className="bg-[#253545] border border-[#34404D] rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 h-[540px]">
           {/* Contacts */}
-          <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-[#EADFD2] overflow-y-auto">
+          <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-[#34404D] overflow-y-auto">
             {contacts.length === 0 ? (
-              <p className="p-4 text-xs text-[#574B46]">No students available to chat.</p>
+              <p className="p-4 text-xs text-[#AAB7C4]">No students available to chat.</p>
             ) : (
               contacts.map((c) => (
                 <button
                   key={c._id}
                   type="button"
                   onClick={() => setActiveUserId(c._id)}
-                  className={`w-full flex items-center gap-2.5 p-3 text-left border-b border-[#EADFD2]/60 transition-colors ${
-                    activeUserId === c._id ? 'bg-[#C9363E]/10' : 'hover:bg-[#FFF8E7]'
+                  className={`w-full flex items-center gap-2.5 p-3 text-left border-b border-[#34404D] transition-colors ${
+                    activeUserId === c._id ? 'bg-[#702D38]/30' : 'hover:bg-[#1D2A38]'
                   }`}
                 >
                   <Avatar name={c.name} src={c.avatarUrl} size="sm" />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#211C1A] truncate">{c.name}</p>
-                    <p className="text-[11px] text-[#574B46] truncate">
+                    <p className="text-xs font-semibold text-[#E2E8ED] truncate">{c.name}</p>
+                    <p className="text-[11px] text-[#AAB7C4] truncate">
                       {c.department || 'Student'}
                     </p>
                   </div>
@@ -154,11 +154,11 @@ export const ChatPage = () => {
           <div className="md:col-span-8 flex flex-col h-full">
             {activeContact ? (
               <>
-                <div className="px-4 py-3 border-b border-[#EADFD2] flex items-center gap-2.5 bg-[#FFF8E7]">
+                <div className="px-4 py-3 border-b border-[#34404D] flex items-center gap-2.5 bg-[#1D2A38]">
                   <Avatar name={activeContact.name} src={activeContact.avatarUrl} size="sm" />
                   <div>
-                    <p className="text-sm font-semibold text-[#211C1A]">{activeContact.name}</p>
-                    <p className="text-[11px] text-[#574B46]">{activeContact.department}</p>
+                    <p className="text-sm font-semibold text-[#E2E8ED]">{activeContact.name}</p>
+                    <p className="text-[11px] text-[#AAB7C4]">{activeContact.department}</p>
                   </div>
                 </div>
 
@@ -173,14 +173,14 @@ export const ChatPage = () => {
                         <div
                           className={`max-w-[75%] px-3.5 py-2 rounded-xl text-xs ${
                             isMine
-                              ? 'bg-[#C9363E] text-white'
-                              : 'bg-[#F1F5F9] text-[#211C1A]'
+                              ? 'bg-[#702D38] text-white'
+                              : 'bg-[#F1F5F9] text-[#E2E8ED]'
                           }`}
                         >
                           <p>{m.content}</p>
                           <p
                             className={`text-[10px] mt-1 ${
-                              isMine ? 'text-blue-100' : 'text-[#574B46]'
+                              isMine ? 'text-blue-100' : 'text-[#AAB7C4]'
                             }`}
                           >
                             {new Date(m.createdAt).toLocaleTimeString([], {
@@ -197,24 +197,24 @@ export const ChatPage = () => {
 
                 <form
                   onSubmit={handleSend}
-                  className="p-3 border-t border-[#EADFD2] flex items-center gap-2"
+                  className="p-3 border-t border-[#34404D] flex items-center gap-2"
                 >
                   <input
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     placeholder="Type a message..."
-                    className="flex-1 px-3.5 py-2 text-xs bg-[#FFF8E7] border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                    className="flex-1 px-3.5 py-2 text-xs bg-[#1D2A38] border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold hover:bg-[#B83235] flex items-center gap-1"
+                    className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold hover:bg-[#863845] flex items-center gap-1"
                   >
                     <Send className="w-3.5 h-3.5" /> Send
                   </button>
                 </form>
               </>
             ) : (
-              <div className="flex-1 flex items-center justify-center text-xs text-[#574B46]">
+              <div className="flex-1 flex items-center justify-center text-xs text-[#AAB7C4]">
                 Select a student to start chatting.
               </div>
             )}

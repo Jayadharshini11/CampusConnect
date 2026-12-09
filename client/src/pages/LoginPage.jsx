@@ -54,18 +54,18 @@ export const LoginPage = () => {
   return (
     <div
       className="min-h-screen flex items-center justify-center px-4 py-12"
-      style={{ background: 'linear-gradient(120deg, #FFF8E7, #FDF1DD, #FCE8E4)' }}
+      style={{ background: 'linear-gradient(120deg, #101820, #1D2A38, #101820)' }}
     >
-      <div className="w-full max-w-md bg-white border border-[#EADFD2] rounded-2xl p-8 shadow-sm">
-        <Link to="/" className="flex items-center gap-2 font-bold text-lg text-[#211C1A] mb-6">
-          <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#B83235] to-[#C9363E] text-white flex items-center justify-center">
+      <div className="w-full max-w-md bg-[#253545] border border-[#34404D] rounded-2xl p-8 shadow-sm">
+        <Link to="/" className="flex items-center gap-2 font-bold text-lg text-[#E2E8ED] mb-6">
+          <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#702D38] to-[#863845] text-white flex items-center justify-center">
             <GraduationCap className="w-5 h-5" />
           </span>
           <span>CampusConnect</span>
         </Link>
 
-        <h1 className="text-2xl font-bold text-[#211C1A]">Welcome back</h1>
-        <p className="text-sm text-[#574B46] mt-1 mb-6">
+        <h1 className="text-2xl font-bold text-[#E2E8ED]">Welcome back</h1>
+        <p className="text-sm text-[#AAB7C4] mt-1 mb-6">
           Sign in to your campus community account.
         </p>
 
@@ -74,21 +74,21 @@ export const LoginPage = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div>
-            <label className="block text-sm font-medium text-[#211C1A] mb-1">Email</label>
+            <label className="block text-sm font-medium text-[#E2E8ED] mb-1">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@college.edu"
-              className="w-full px-3.5 py-2.5 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+              className="w-full px-3.5 py-2.5 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
               required
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-sm font-medium text-[#211C1A]">Password</label>
-              <Link to="/forgot-password" className="text-xs font-medium text-[#C9363E] hover:underline">
+              <label className="block text-sm font-medium text-[#E2E8ED]">Password</label>
+              <Link to="/forgot-password" className="text-xs font-medium text-[#8299AC] hover:underline">
                 Forgot password?
               </Link>
             </div>
@@ -98,13 +98,13 @@ export const LoginPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full px-3.5 py-2.5 pr-10 text-sm border border-[#EADFD2] rounded-lg focus:outline-none focus:border-[#C9363E]"
+                className="w-full px-3.5 py-2.5 pr-10 text-sm border border-[#34404D] rounded-lg focus:outline-none focus:border-[#8299AC]"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#756761] hover:text-[#211C1A]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#AAB7C4] hover:text-[#E2E8ED]"
                 aria-label="Toggle password visibility"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -115,7 +115,7 @@ export const LoginPage = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#C9363E] text-white text-sm font-semibold hover:bg-[#B83235] disabled:opacity-60 flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-2.5 px-4 rounded-lg bg-[#702D38] text-white text-sm font-semibold hover:bg-[#863845] disabled:opacity-60 flex items-center justify-center gap-2 transition-colors"
           >
             {submitting && <Spinner size="sm" className="text-white" />}
             {submitting ? 'Signing in...' : 'Login'}
@@ -123,16 +123,16 @@ export const LoginPage = () => {
 
           <div className="relative my-4">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#EADFD2]" />
+              <div className="w-full border-t border-[#34404D]" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-white px-2 text-[#756761]">or</span>
+              <span className="bg-[#253545] px-2 text-[#AAB7C4]">or</span>
             </div>
           </div>
 
           <a
             href={`${API_URL}/auth/google`}
-            className="w-full py-2.5 px-4 rounded-lg border border-[#EADFD2] bg-white hover:bg-[#FFF8E7] text-sm font-semibold text-[#211C1A] flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-2.5 px-4 rounded-lg border border-[#34404D] bg-[#253545] hover:bg-[#1D2A38] text-sm font-semibold text-[#E2E8ED] flex items-center justify-center gap-2 transition-colors"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
@@ -144,9 +144,9 @@ export const LoginPage = () => {
           </a>
         </form>
 
-        <p className="text-sm text-[#574B46] text-center mt-6">
+        <p className="text-sm text-[#AAB7C4] text-center mt-6">
           Don&apos;t have an account?{' '}
-          <Link to="/register" className="font-semibold text-[#C9363E] hover:underline">
+          <Link to="/register" className="font-semibold text-[#8299AC] hover:underline">
             Register
           </Link>
         </p>

@@ -82,7 +82,7 @@ export const AdminPage = () => {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-xl font-bold text-[#211C1A]">Admin Dashboard</h1>
+      <h1 className="text-xl font-bold text-[#E2E8ED]">Admin Dashboard</h1>
 
       <Alert type="error" message={error} onClose={() => setError('')} />
       <Alert type="success" message={success} onClose={() => setSuccess('')} />
@@ -93,11 +93,11 @@ export const AdminPage = () => {
           {Object.entries(analytics)
             .filter(([k]) => k !== 'collegeId')
             .map(([key, val]) => (
-              <div key={key} className="bg-white border border-[#EADFD2] rounded-xl p-4">
-                <p className="text-xs text-[#574B46] capitalize">
+              <div key={key} className="bg-[#253545] border border-[#34404D] rounded-xl p-4">
+                <p className="text-xs text-[#AAB7C4] capitalize">
                   {key.replace(/([A-Z])/g, ' $1')}
                 </p>
-                <p className="text-2xl font-bold text-[#211C1A] mt-1">{val}</p>
+                <p className="text-2xl font-bold text-[#E2E8ED] mt-1">{val}</p>
               </div>
             ))}
         </div>
@@ -105,8 +105,8 @@ export const AdminPage = () => {
 
       {/* Super Admin: Create College */}
       {isSuperAdmin && (
-        <div className="bg-white border border-[#EADFD2] rounded-xl p-5 space-y-4">
-          <h2 className="text-sm font-semibold text-[#211C1A]">
+        <div className="bg-[#253545] border border-[#34404D] rounded-xl p-5 space-y-4">
+          <h2 className="text-sm font-semibold text-[#E2E8ED]">
             Colleges ({colleges.length})
           </h2>
           <form onSubmit={handleCreateCollege} className="grid grid-cols-1 sm:grid-cols-4 gap-2">
@@ -114,25 +114,25 @@ export const AdminPage = () => {
               value={collegeForm.name}
               onChange={(e) => setCollegeForm({ ...collegeForm, name: e.target.value })}
               placeholder="College name"
-              className="px-3 py-2 text-xs border border-[#EADFD2] rounded-lg"
+              className="px-3 py-2 text-xs border border-[#34404D] rounded-lg"
               required
             />
             <input
               value={collegeForm.code}
               onChange={(e) => setCollegeForm({ ...collegeForm, code: e.target.value })}
               placeholder="Code (e.g. MIT01)"
-              className="px-3 py-2 text-xs uppercase border border-[#EADFD2] rounded-lg"
+              className="px-3 py-2 text-xs uppercase border border-[#34404D] rounded-lg"
               required
             />
             <input
               value={collegeForm.city}
               onChange={(e) => setCollegeForm({ ...collegeForm, city: e.target.value })}
               placeholder="City"
-              className="px-3 py-2 text-xs border border-[#EADFD2] rounded-lg"
+              className="px-3 py-2 text-xs border border-[#34404D] rounded-lg"
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#C9363E] text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-lg bg-[#702D38] text-white text-xs font-semibold"
             >
               Add College
             </button>
@@ -141,9 +141,9 @@ export const AdminPage = () => {
       )}
 
       {/* User Management */}
-      <div className="bg-white border border-[#EADFD2] rounded-xl p-5 space-y-4">
+      <div className="bg-[#253545] border border-[#34404D] rounded-xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-[#211C1A]">User Management</h2>
+          <h2 className="text-sm font-semibold text-[#E2E8ED]">User Management</h2>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -155,11 +155,11 @@ export const AdminPage = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search users..."
-              className="px-3 py-1.5 text-xs border border-[#EADFD2] rounded-lg"
+              className="px-3 py-1.5 text-xs border border-[#34404D] rounded-lg"
             />
             <button
               type="submit"
-              className="px-3 py-1.5 rounded-lg bg-[#C9363E] text-white text-xs font-semibold"
+              className="px-3 py-1.5 rounded-lg bg-[#702D38] text-white text-xs font-semibold"
             >
               Search
             </button>
@@ -169,7 +169,7 @@ export const AdminPage = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#EADFD2] text-[#574B46]">
+              <tr className="border-b border-[#34404D] text-[#AAB7C4]">
                 <th className="py-2 pr-3">Name</th>
                 <th className="py-2 pr-3">Email</th>
                 <th className="py-2 pr-3">Role</th>
@@ -178,10 +178,10 @@ export const AdminPage = () => {
             </thead>
             <tbody>
               {users.map((u) => (
-                <tr key={u._id} className="border-b border-[#EADFD2]/60">
-                  <td className="py-2.5 pr-3 font-medium text-[#211C1A]">{u.name}</td>
-                  <td className="py-2.5 pr-3 text-[#574B46]">{u.email}</td>
-                  <td className="py-2.5 pr-3 capitalize text-[#574B46]">
+                <tr key={u._id} className="border-b border-[#34404D]">
+                  <td className="py-2.5 pr-3 font-medium text-[#E2E8ED]">{u.name}</td>
+                  <td className="py-2.5 pr-3 text-[#AAB7C4]">{u.email}</td>
+                  <td className="py-2.5 pr-3 capitalize text-[#AAB7C4]">
                     {u.role?.replace('_', ' ')}
                   </td>
                   <td className="py-2.5 text-right">
