@@ -11,6 +11,7 @@ import { sanitizeInput } from './middleware/sanitize.middleware.js';
 import { notFound, errorHandler } from './middleware/error.middleware.js';
 
 const app = express();
+app.set('trust proxy', 1);
 
 app.use(helmet());
 
